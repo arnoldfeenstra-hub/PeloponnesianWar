@@ -3,7 +3,8 @@
 CREATE TABLE IF NOT EXISTS nodes (
   id            text PRIMARY KEY,
   type          text NOT NULL CHECK (type IN ('person','event','polity','work')),
-  title         text NOT NULL,
+  title         text NOT NULL,  -- Wikipedia article title
+  label         text,          -- what battle infoboxes call a city-state (Corcyra, not Corfu)
   short_desc    text,
   bio           text,          -- first paragraph of the article lead
   lead          text,          -- up to three lead paragraphs
@@ -13,8 +14,12 @@ CREATE TABLE IF NOT EXISTS nodes (
   side          text,          -- athens | sparta | persia | null
   side_src      text,          -- provenance of `side`
   phase         text,          -- campaign phase from the war's navbox
+  dates         text,          -- dates in Wikipedia's wording ("before c. 432 – 407 BC")
+  date_src      text,          -- the sentence a work's date was read from
+  -- One year per end, for plotting only; negative = BC. NULL = Wikipedia gives none.
   birth         int, death int, birth_approx boolean, death_approx boolean,
-  year_start    int, year_end int, year_approx boolean,   -- negative = BC
+  active_start  int, active_end int,                      -- "ruled" / "fl." years
+  year_start    int, year_end int, year_approx boolean,
   result        text, location text,
   wiki_url      text NOT NULL,
   wiki_revid    bigint NOT NULL,
@@ -34,7 +39,7 @@ CREATE TABLE IF NOT EXISTS images (
   width int, height int
 );
 
--- Generated illustrations (ChatGPT Image). Decorative only, never a source of fact.
+-- Generated illustrations (`model` names the generator). Decorative only, never a source of fact.
 CREATE TABLE IF NOT EXISTS artwork (
   node_id    text PRIMARY KEY REFERENCES nodes(id) ON DELETE CASCADE,
   url        text NOT NULL,

@@ -1,0 +1,42 @@
+{
+  "_about": "Dates that Wikipedia states in prose rather than in an infobox. Each one carries the sentence it was read from, copied verbatim; pipeline/refine.py refuses any entry whose sentence is not in the cited revision or whose years are not in the sentence.",
+  "phases": [
+    { "name": "Archidamian War", "start": -431, "end": -421, "quote": "The first years of the war are known as the Archidamian War (431–421 BC), after Sparta's king Archidamus II." },
+    { "name": "Argive War", "start": -419, "end": -416, "quote": "The second phase, the Argive War (419–416 BC), was a proxy war between Sparta and its Peloponnesian rivals, led by Argos and supported by Athens." },
+    { "name": "Sicilian Expedition", "node": "sicilian-expedition" },
+    { "name": "Decelean War", "start": -413, "end": "war", "quote": "After the expedition's failure, Sparta, now allied to the Persian Empire, broke the peace in 413 BC and began the final phase of the war, called the Decelean War or Ionian War." }
+  ],
+  "works": {
+    "against-eratosthenes": { "start": -403, "dates": "403 BC", "from": "desc", "quote": "Oration by Lysias (403 BC)" },
+    "alcmaeon-in-corinth": { "start": -405, "approx": true, "dates": "most likely 405 BC", "quote": "It was first produced posthumously at the Dionysia in Athens, most likely in 405 BCE" },
+    "andromeda-play": { "start": -412, "dates": "412 BC", "quote": "first produced in 412 BC" },
+    "antigone-euripides-play": { "start": -420, "end": -406, "approx": true, "dates": "between 420 and 406 BC", "quote": "The date of the play is uncertain, but there is evidence that it was written late in Euripides' career, between 420 BCE and 406 BCE." },
+    "cyclops-play": { "start": -408, "approx": true, "dates": "c. 408 BC", "quote": "Richard Seaford believes that it could have been written as early as 424 BC, but it is more often dated to around 408 BC." },
+    "electra-euripides-play": { "start": -413, "approx": true, "dates": "mid 410s BC, likely before 413", "quote": "probably written in the mid 410s BC, likely before 413 BC" },
+    "electra-sophocles-play": { "start": -420, "end": -414, "approx": true, "dates": "unknown; 420–414 BC (Jebb)", "quote": "Richard Claverhouse Jebb dates it between 420 BC and 414 BC." },
+    "helen-play": { "start": -412, "dates": "412 BC", "quote": "first produced in 412 BC for the Dionysia" },
+    "hippolytus-play": { "start": -428, "dates": "428 BC", "quote": "The play was first produced for the City Dionysia of Athens in 428 BC" },
+    "history-of-the-peloponnesian-war": { "undated": true, "quote": "The account, apparently unfinished, does not cover the full war, ending mid-sentence in 411 BC." },
+    "iphigenia-in-tauris": { "start": -414, "end": -412, "approx": true, "dates": "between 414 and 412 BC", "quote": "written between 414 BC and 412 BC" },
+    "lysistrata": { "start": -411, "dates": "early 411 BC", "quote": "first staged in early 411 BCE at Lenaea festival" },
+    "medea-play": { "start": -431, "dates": "431 BC", "quote": "It was first performed in 431 BC as part of a trilogy" },
+    "oedipus-at-colonus": { "start": -406, "end": -401, "dates": "written before 406, produced 401 BC", "quote": "It was written shortly before Sophocles's death in 406 BC and produced by his grandson (also called Sophocles) at the Festival of Dionysus in 401 BC." },
+    "orestes-play": { "start": -408, "dates": "408 BC", "quote": "(408 BCE) is an Ancient Greek play by Euripides" },
+    "peace-play": { "start": -421, "dates": "421 BC", "quote": "it was staged just a few days before the validation of Peace of Nicias, which promised to end the ten-year-old Peloponnesian War, in 421 BC" },
+    "phaethon-play": { "start": -420, "approx": true, "dates": "c. 420 BC", "quote": "first produced circa 420 BC" },
+    "philoctetes-euripides-play": { "start": -431, "approx": true, "dates": "probably 431 BC", "quote": "It was probably first produced in 431 BCE at the Dionysia" },
+    "philoctetes-sophocles-play": { "start": -409, "dates": "409 BC", "quote": "It was first performed at the City Dionysia in 409 BC" },
+    "tereus-play": { "start": -414, "approx": true, "dates": "before 414 BC", "quote": "it is known that it was produced before 414 BCE" },
+    "the-acharnians": { "start": -425, "dates": "425 BC", "quote": "It was produced in 425 BC" },
+    "the-bacchae": { "start": -405, "dates": "405 BC", "quote": "It premiered posthumously at the Theatre of Dionysus in 405 BC" },
+    "the-birds-play": { "start": -414, "dates": "414 BC", "quote": "It was performed in 414 BC at the City Dionysia in Athens" },
+    "the-clouds": { "start": -423, "dates": "423 BC", "quote": "it was originally produced at the City Dionysia in 423 BC" },
+    "the-frogs": { "start": -405, "dates": "405 BC", "quote": "It was performed at the Lenaia, one of the Festivals of Dionysus in Athens, in 405 BC" },
+    "the-knights": { "start": -424, "dates": "424 BC", "quote": "The Knights won first prize at the Lenaia festival when it was produced in 424 BC." },
+    "the-suppliants-euripides": { "start": -423, "dates": "423 BC", "quote": "first performed in 423 BC" },
+    "the-trojan-women": { "start": -415, "dates": "415 BC", "quote": "produced in 415 BCE" },
+    "the-wasps": { "start": -422, "dates": "422 BC", "quote": "It was produced at the Lenaia festival in 422 BC" },
+    "theristai": { "start": -431, "dates": "431 BC", "quote": "It was initially performed at the Dionysia in Athens in 431 BCE" },
+    "thesmophoriazusae": { "start": -411, "dates": "411 BC", "quote": "It was first produced in 411 BC" }
+  }
+}

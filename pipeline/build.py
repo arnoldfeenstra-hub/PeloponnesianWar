@@ -16,13 +16,14 @@ import unicodedata
 import urllib.parse
 
 import mwparserfromhell as mw
-from bs4 import BeautifulSoup
 
+import dates
 import prose
 import wiki
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "data")
+OUT = os.environ.get("GRAPH_OUT") or os.path.join(os.path.dirname(__file__), "..", "data")
 os.makedirs(OUT, exist_ok=True)
+EVIDENCE = json.load(open(os.path.join(os.path.dirname(__file__), "evidence.json")))
 
 WAR = (-431, -404)
 
@@ -127,48 +128,9 @@ def first_paren(text):
 
 
 def person_dates(ib, desc, lead):
-    birth = death = None
-    approx_b = approx_d = False
-    fl = None
-    b_raw = ib.get("birth_date", "") or ib.get("born", "")
-    d_raw = ib.get("death_date", "") or ib.get("died", "")
-    ys, ap = parse_span(plain(b_raw) + (" c." if "circa" in b_raw.lower() else ""))
-    if ys:
-        birth, approx_b = ys[0], ap
-    ys, ap = parse_span(plain(d_raw) + (" c." if "circa" in d_raw.lower() else ""))
-    if ys:
-        death, approx_d = ys[-1], ap
-    for src in (first_paren(desc), first_paren(lead)):
-        if birth is not None and death is not None:
-            break
-        if not src:
-            continue
-        s = src.replace("–", "-")
-        ys, ap = parse_span(s, default_bc=True)
-        if not ys:
-            continue
-        low = s.lower()
-        if re.search(r"\bdied\b|\bd\.", low) and "-" not in s:
-            death = death if death is not None else ys[-1]
-            approx_d = approx_d or ap
-        elif re.search(r"\bborn\b|\bb\.", low) and "-" not in s:
-            birth = birth if birth is not None else ys[0]
-            approx_b = approx_b or ap
-        elif re.search(r"fl\.|floruit|flourished", low):
-            fl = fl or ys
-        elif "-" in s and len(ys) >= 2:
-            if birth is None:
-                birth, approx_b = ys[0], ap
-            if death is None:
-                death, approx_d = ys[-1], ap
-        elif len(ys) == 1 and "-" in s:
-            # "c. 450 - 404 BC" parsed as a range already; lone year + dash
-            if birth is None and s.strip().endswith("-"):
-                birth = ys[0]
-    if birth is not None and death is not None and birth > death:
-        birth, death = death, birth
-    return dict(birth=birth, death=death, birth_approx=approx_b, death_approx=approx_d,
-                floruit=fl)
+    first = (lead or "").split("\n")[0]
+    return dates.person_dates(plain(ib.get("birth_date", "") or ib.get("born", "")),
+                              plain(ib.get("death_date", "") or ib.get("died", "")), desc, clean_lead(first))
 
 
 def event_dates(ib, desc, title, lead):
@@ -183,21 +145,15 @@ def event_dates(ib, desc, title, lead):
     return dict(start=None, end=None, approx=False)
 
 
-def work_dates(ib, desc, lead):
-    for k in ("date_premiered", "premiere", "date", "published", "pub_date",
-              "release_date", "written", "date_written"):
-        if ib.get(k):
-            ys, ap = parse_span(plain(ib[k]))
-            if ys:
-                return dict(start=ys[0], end=ys[-1], approx=ap)
-    for src in (first_paren(desc), desc, first_paren(lead)):
-        ys, ap = parse_span(src)
-        if ys:
-            return dict(start=ys[0], end=ys[-1], approx=ap)
-    m = re.search(r"(?:produced|performed|staged|written|premiered|composed)[^.]{0,160}?(\d{3})\s*BC", lead or "")
-    if m:
-        return dict(start=-int(m.group(1)), end=-int(m.group(1)), approx=False)
-    return dict(start=None, end=None, approx=False)
+def work_dates(title, lead):
+    """Is this work dated to the war years? evidence.json decides; otherwise guess from a
+    production verb, and refine.py will ask for the sentence before the work is shown."""
+    known = EVIDENCE["works"].get(slug(title))
+    if known:
+        return dict(start=known.get("start"), end=known.get("end", known.get("start")), approx=bool(known.get("approx")))
+    m = re.search(r"\b(?:produced|performed|staged|premiered|delivered)\b[^.()]{0,90}?\b(\d{3})\s*BC", lead or "")
+    y = -int(m.group(1)) if m else None
+    return dict(start=y, end=y, approx=False)
 
 
 def split_markers(raw):
@@ -246,52 +202,6 @@ def trim(text, limit):
             break
         out = (out + " " + s).strip()
     return out if out else text[:limit].rsplit(" ", 1)[0] + "…"
-
-
-# ---------------------------------------------------------------- fetch
-def fetch_html(title):
-    t = urllib.parse.quote(title.replace(" ", "_"), safe="")
-    return wiki._get_text(f"https://en.wikipedia.org/api/rest_v1/page/html/{t}")
-
-
-def parse_html(html):
-    """Paragraph list [(section, text, [(href_title, sentence_index)])]."""
-    soup = BeautifulSoup(html, "html.parser")
-    for sel in ["sup.reference", "sup.noprint", "span.mw-ref", "style", "table",
-                "figure", "div.navbox", "div.reflist", "div.hatnote", ".mw-editsection",
-                "span.rt-commentedText", "div.thumb"]:
-        for el in soup.select(sel):
-            el.decompose()
-    out = []
-    stop = re.compile(r"^(see also|references|notes|further reading|external links|sources|bibliography|citations|footnotes|works cited|primary sources|secondary sources)$", re.I)
-    for sec in soup.find_all("section"):
-        h = sec.find(["h2", "h3", "h4"], recursive=False)
-        name = h.get_text(" ", strip=True) if h else "Lead"
-        top = sec
-        while top.parent and top.parent.name == "section":
-            top = top.parent
-        th = top.find(["h2"], recursive=False)
-        if th and stop.match(th.get_text(" ", strip=True)):
-            continue
-        if stop.match(name):
-            continue
-        for p in sec.find_all("p", recursive=False):
-            text = re.sub(r"\s+", " ", p.get_text("", strip=False)).strip()
-            text = re.sub(r"\s+([,.;:])", r"\1", text)
-            if len(text) < 40:
-                continue
-            sents = sentences(text)
-            links = []
-            for a in p.find_all("a", rel=lambda r: r and "mw:WikiLink" in r):
-                href = a.get("href", "")
-                if not href.startswith("./"):
-                    continue
-                tgt = urllib.parse.unquote(href[2:].split("#")[0]).replace("_", " ")
-                anchor = a.get_text("", strip=True)
-                idx = next((i for i, s in enumerate(sents) if anchor and anchor in s), None)
-                links.append((ucfirst(tgt), idx))
-            out.append((name, text, sents, links))
-    return out
 
 
 def dyk_hooks(talk_text):
@@ -378,7 +288,7 @@ def main():
             if any(k in m["ib"] for k in ("writer", "author", "playwright")):
                 # e.g. Aristophanes' "Peace": a work filed in the war's category
                 n = add(t, "work", t in seed_events)
-                n.update(work_dates(m["ib"], m["desc"], m["lead"]))
+                n.update(work_dates(m["title"], m["lead"]))
                 for k in ("writer", "author", "playwright"):
                     for tgt, _, _ in split_markers(m["ib"].get(k, "")):
                         seed_work_authors.append((tgt, n["title"]))
@@ -516,8 +426,8 @@ def main():
         authors = [a for a in authors if a in person_by_title]
         if not authors:
             continue
-        d = work_dates(m["ib"], m["desc"], m["lead"])
-        if d["start"] is None or not (-432 <= d["start"] <= -380):
+        d = work_dates(m["title"], m["lead"])
+        if slug(m["title"]) not in EVIDENCE["works"] and (d["start"] is None or not (-431 <= d["start"] <= -399)):
             continue
         n = add(t, "work", False)
         n.update(d)
@@ -701,7 +611,6 @@ def main():
     # ---- campaign phases, as grouped in Template:Campaignbox Peloponnesian War
     box, _ = wiki.wikitext("Template:Campaignbox Peloponnesian War")
     phase = None
-    phases = collections.OrderedDict()
     for line in box.splitlines():
         m = re.match(r"^'{3}(.+?)'{3}\s*$", line.strip())
         if m:
@@ -711,11 +620,6 @@ def main():
             nd = node_for(lm.group(1).replace("_", " ").strip())
             if nd and phase:
                 nd["phase"] = phase
-                if nd.get("start") is not None:
-                    ph = phases.setdefault(phase, [nd["start"], nd.get("end") or nd["start"]])
-                    ph[0] = min(ph[0], nd["start"])
-                    ph[1] = max(ph[1], nd.get("end") or nd["start"])
-    phase_list = [dict(name=k, start=v[0], end=v[1]) for k, v in phases.items()]
 
     # ---- derived allegiance, recorded with its provenance
     id2node = {n["id"]: n for n in nodes.values()}
@@ -772,8 +676,6 @@ def main():
         if n["type"] == "polity" and n.get("side_src") != "principal belligerent" \
                 and n.get("battles", 0) < 2 and len(pol_mentions[n["id"]]) < 6:
             drop.add(n["id"])
-        if n["type"] == "work" and not (-431 <= (n.get("start") or 0) <= -399):
-            drop.add(n["id"])
     while True:
         deg = collections.Counter()
         for e in E.values():
@@ -826,8 +728,14 @@ def main():
         nodes=out_nodes, edges=out_edges,
         war=dict(title=war["title"], desc=war["desc"], lead=trim(war["lead"].split("\n")[0], 1200),
                  start=war_d["start"], end=war_d["end"], url=wiki_url(war["title"]),
-                 revid=war["revid"], phases=phase_list),
+                 revid=war["revid"]),
     )
+    import refine  # needs this module's parsers, so it cannot be imported at the top
+    texts = {n["id"]: n["text"] for n in nodes.values()}
+    ids_by_link = {t: nodes[c]["id"] for t, c in {**resolved, **alias}.items() if c in nodes}
+    names = refine.combatant_names([n for n in out_nodes if n["type"] == "event"], texts, ids_by_link)
+    print("refined away", refine.apply(graph, texts, names, war["text"]))
+    out_nodes, out_edges = graph["nodes"], graph["edges"]
     json.dump(graph, open(os.path.join(OUT, "graph.raw.json"), "w"), indent=1, ensure_ascii=False)
     c = collections.Counter(n["type"] for n in out_nodes)
     ce = collections.Counter(e["type"] for e in out_edges)

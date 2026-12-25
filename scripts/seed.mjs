@@ -1,24 +1,20 @@
-// Build-time loader: data/graph.raw.json (+ data/artwork.json) -> Neon Postgres.
-// Runs on Vercel before the snapshot export, so the database connection string
-// only ever lives in Vercel's environment. Never logs the connection string.
+// Load data/graph.raw.json (+ data/artwork.json) into Postgres, replacing every table
+// in one transaction. Production builds run it before the snapshot export, so the
+// connection string only ever lives in Vercel's environment. Never logs it.
 import fs from "node:fs";
 import pg from "pg";
+import { connectionString, isPreview, redact } from "./dsn.mjs";
 
-// Preview and development builds share production's DATABASE_URL, and seeding
-// replaces every table, so only production builds may write. (Previews still
-// read it in the export step.)
-const env = process.env.VERCEL_ENV;
-if (env && env !== "production") {
-  console.log(`seed: VERCEL_ENV=${env}, skipping so this build cannot overwrite the production database`);
+if (isPreview) {
+  console.log("seed: preview build, leaving the production database alone");
   process.exit(0);
 }
-const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+const url = connectionString();
 if (!url) {
   console.log("seed: DATABASE_URL not set, skipping (the committed snapshot is used)");
   process.exit(0);
 }
-const local = /@(localhost|127\.0\.0\.1)[:/]|host=\/|sslmode=disable/.test(url);
-const client = new pg.Client({ connectionString: url, ssl: local ? false : { rejectUnauthorized: false } });
+const client = new pg.Client({ connectionString: url });
 
 const g = JSON.parse(fs.readFileSync("data/graph.raw.json", "utf8"));
 const art = fs.existsSync("data/artwork.json") ? JSON.parse(fs.readFileSync("data/artwork.json", "utf8")) : [];
@@ -40,12 +36,13 @@ try {
   await client.query("DROP TABLE IF EXISTS edges, images, artwork, meta, nodes CASCADE");
   await client.query(fs.readFileSync("db/schema.sql", "utf8"));
   await insert("nodes",
-    ["id", "type", "title", "short_desc", "bio", "lead", "story", "story_section", "dyk", "side", "side_src",
-      "birth", "death", "birth_approx", "death_approx", "year_start", "year_end", "year_approx", "result",
+    ["id", "type", "title", "label", "short_desc", "bio", "lead", "story", "story_section", "dyk", "side", "side_src",
+      "dates", "date_src", "birth", "death", "birth_approx", "death_approx", "active_start", "active_end",
+      "year_start", "year_end", "year_approx", "result",
       "location", "wiki_url", "wiki_revid", "seed", "phase"],
-    g.nodes.map((n) => [n.id, n.type, n.title, n.desc ?? null, n.bio ?? null, n.lead ?? null, n.story ?? null,
-      n.story_section ?? null, n.dyk ?? null, n.side ?? null, n.side_src ?? null, n.birth ?? null, n.death ?? null,
-      n.birth_approx ?? null, n.death_approx ?? null, n.start ?? null, n.end ?? null, n.approx ?? null,
+    g.nodes.map((n) => [n.id, n.type, n.title, n.label ?? null, n.desc ?? null, n.bio ?? null, n.lead ?? null, n.story ?? null,
+      n.story_section ?? null, n.dyk ?? null, n.side ?? null, n.side_src ?? null, n.dates ?? null, n.date_src ?? null,
+      n.birth ?? null, n.death ?? null, n.birth_approx ?? null, n.death_approx ?? null, n.active_start ?? null, n.active_end ?? null, n.start ?? null, n.end ?? null, n.approx ?? null,
       n.result ?? null, n.location ?? null, n.url, n.revid, n.seed ?? false, n.phase ?? null]));
   await insert("images",
     ["node_id", "url", "thumb", "source_url", "commons_page", "file", "license", "artist", "description", "width", "height"],
@@ -64,7 +61,7 @@ try {
   console.log(`seed: loaded ${rows[0].n} nodes, ${rows[0].e} edges, ${rows[0].i} images, ${rows[0].a} artworks into Postgres`);
 } catch (err) {
   await client.query("ROLLBACK").catch(() => {});
-  console.error("seed failed:", String(err.message).replace(/postgres(ql)?:\/\/\S+/g, "<redacted>"));
+  console.error("seed failed:", redact(err));
   process.exit(1);
 } finally {
   await client.end().catch(() => {});

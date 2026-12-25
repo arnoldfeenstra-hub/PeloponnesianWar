@@ -5,10 +5,10 @@
 An explorable knowledge graph of the Peloponnesian War (431–404 BC). It has three views:
 
 - **Graph**: a force-directed web on canvas. Athens pulls left, Sparta right and Persia below; dated nodes settle top to bottom by year.
-  - Click a node to focus its neighbourhood; double-click to expand outward.
+  - Click a node to focus its neighbourhood; double-click another to add its connections.
   - Hover for a poster card; search (`/`) flies you to any node.
   - "The web as of" replays the war year by year.
-- **Timeline**: events, works and every figure's lifespan on a scrubbable year axis. Select a figure to see their career.
+- **Timeline**: events, works and figures on a scrubbable year axis. A bar covers only the years Wikipedia documents and trails off where no birth or death date is given. Select a figure to see their career.
 - **Six degrees**: the shortest documented chain between any two figures. It is animated across the graph, and every hop shows its Wikipedia evidence.
 
 ## Data: Wikipedia only
@@ -19,27 +19,28 @@ No fact in this project is written by AI. `pipeline/` pulls everything from the 
 |---|---|
 | `discover.py` | Takes seeds from Wikipedia's own curation: the *People / Athenians / Spartans of the Peloponnesian War* categories, the *(Naval) battles of the Peloponnesian War* categories, and the war's campaign navbox. |
 | `build.py` | Fetches wikitext, leads, talk pages ("Did you know" hooks) and Commons licences. It derives the entities and edges described below. |
+| `refine.py` | Runs at the end of `build.py`, or alone with `npm run data:refine`. Dates everything again from the exact revisions the cards cite (`pinned.py`), names cities as the battle infoboxes do (Corcyra, not Corfu), and drops anything that is not a person, or a work without a date. |
 | `images.py` | Self-hosts the public-domain / CC0 Commons images, using Commons' standard thumbnail size. |
 | `artwork.py` | Optional. Generates photorealistic, period-accurate illustrations. The best model is FLUX.1-Krea-dev on Hugging Face (`HF_TOKEN`, served by fal; needs Inference Providers credits). FLUX.1-schnell on Cloudflare Workers AI (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`) and ChatGPT Image (`OPENAI_API_KEY`) are round-robin fallbacks. The only node-specific text in a prompt is its Wikipedia title and short description; the rest is generic period styling. The app labels the output "AI illustration" with the model that made it. |
-| `chatgpt_art.py` | Optional, by hand. `export` writes `data/artwork-prompts.md` (the same prompts, most-connected nodes first). Generate each one in ChatGPT, save it as `007.png` (list number) or `<node id>.png`, then run `import <folder>` to crop, resize and record them as "ChatGPT Image". |
+| `chatgpt_art.py` | Optional, by hand. `export` writes `data/artwork-prompts.md` (the same prompts, most-connected nodes first). Generate each one in ChatGPT, save it as `007.png` (list number; numbers never change once given) or `<node id>.png`, then run `import <folder>` to crop, resize and record them as "ChatGPT Image". |
 
 What `build.py` derives:
 
 - **Nodes.** Figures are the category members, plus linked figures whose Wikipedia-stated lifespans overlap the war. Events are the categories and navbox, plus linked events dated 446–399 BC. Polities are combatants named in battle infoboxes. Works are plays and histories by included figures, dated 431–399 BC.
 - **Edges.** `commanded` and `fought` come from battle infoboxes, including the KIA, captured and executed markers. `wrote` comes from work infoboxes. `allegiance` comes from categories and infoboxes. `mentions` means one article links another in prose, and the linking sentence is kept as evidence.
-- **Dates.** Parsed from infoboxes, short descriptions and lead parentheticals.
+- **Dates.** `dates.py` reads lives from the opening line, then the infobox, then the short description, and keeps Wikipedia's wording. Reigns and terms of office are stored as activity, never as a lifespan. Works and the phases of the war are dated in `evidence.json`, each with the sentence that says so; the build stops if a sentence is not in the cited revision.
 
 ## Storage: Neon Postgres
 
 `db/schema.sql` defines the tables `nodes`, `edges`, `images`, `artwork` and `meta`. Every text row carries its Wikipedia URL and revision id.
 
 ```sh
-npm run data:fetch            # Wikipedia -> data/graph.raw.json (+ public/img)
-npm run db:load               # -> Postgres (DATABASE_URL from env or .env.local)
-npm run db:export             # Postgres -> public/graph.json (static snapshot)
+npm run data:fetch            # Wikipedia -> data/graph.raw.json (+ public/img); slow, the API limits requests
+npm run check:data            # consistency checks; a failure stops a deploy
+npm run db:sync               # check -> Postgres (DATABASE_URL from env or .env.local) -> public/graph.json
 ```
 
-The app reads `/api/graph`, a Vercel function that queries Neon through `lib/graphQuery.ts`. If that fails, it falls back to the snapshot exported from the same query. The connection string is read from `DATABASE_URL` and is never logged.
+The app reads `/api/graph`, a Vercel function that queries Neon through `lib/graphQuery.ts`. If that fails or takes longer than four seconds, it uses the snapshot exported from the same query. The connection string is read from `DATABASE_URL` and is never logged.
 
 ## Develop, deploy, QA
 
@@ -47,9 +48,11 @@ The app reads `/api/graph`, a Vercel function that queries Neon through `lib/gra
 npm install
 npm run dev                   # http://localhost:5173
 npm run build && npm run preview
-git push                      # Vercel (Git-connected) builds: seed Neon -> export snapshot -> vite
-                              # (only production builds seed; previews just read Neon)
-BASE_URL=https://<deployment> npm run qa   # Playwright screenshots + checks
+npm test                      # date parser, shortest paths, search (answers worked out independently)
+npm run qa                    # Playwright checks + screenshots against the preview
+BASE_URL=https://<deployment> npm run qa   # the same against a deployment
+git push                      # Vercel builds: typecheck -> check data -> seed Neon -> export snapshot -> vite
+                              # (previews never touch Neon; they show their own committed snapshot)
 ```
 
 ## Licences and attribution

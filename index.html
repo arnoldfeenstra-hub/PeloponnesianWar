@@ -4,6 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Peloponnesian War Web</title>
+  <link rel="canonical" href="https://peloponnesian-war-fean.vercel.app/" />
+  <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Peloponnesian War: a web of people &amp; events" />
+  <meta property="og:description" content="Wander the war of 431–404 BC through its figures, battles, city-states and plays. Every link is documented on Wikipedia." />
+  <meta property="og:url" content="https://peloponnesian-war-fean.vercel.app/" />
+  <meta property="og:image" content="https://peloponnesian-war-fean.vercel.app/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="description" content="An explorable knowledge graph of the Peloponnesian War (431–404 BC): figures, battles, city-states and works, drawn entirely from Wikipedia." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314120f'/%3E%3Cpath d='M16 6l10 10-10 10L6 16z' fill='%23d0623a'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23ece4d6'/%3E%3C/svg%3E" />
   <link rel="preload" href="/api/graph" as="fetch" crossorigin="anonymous" />
@@ -15,13 +26,15 @@
   </script>
 </head>
 <body data-view="graph">
+  <noscript><p style="padding:24px">This is an interactive graph and needs JavaScript. Its source is Wikipedia’s article on the <a href="https://en.wikipedia.org/wiki/Peloponnesian_War">Peloponnesian War</a>.</p></noscript>
+  <div id="status" class="sr-only" role="status"></div>
   <header class="masthead">
     <a class="brand" href="#graph" aria-label="Peloponnesian War Web, home">
       <span class="brand-mark" aria-hidden="true">◆</span>
       <span class="brand-text"><span class="brand-title">The Peloponnesian War</span><span class="brand-sub">A web of people &amp; events · 431–404 BC</span></span>
     </a>
     <nav class="views seg" aria-label="Views">
-      <button data-v="graph" class="on">Graph</button>
+      <button data-v="graph" class="on" aria-current="page">Graph</button>
       <button data-v="timeline">Timeline</button>
       <button data-v="path">Six degrees</button>
     </nav>
@@ -41,14 +54,14 @@
     </section>
     <section id="timeline-view" class="view" aria-label="Timeline view" hidden></section>
 
-    <div class="legend" aria-label="Legend">
+    <div class="legend" role="group" aria-label="Legend">
       <div class="lg-row"><span class="g s-athens">●</span>Athens &amp; allies</div>
       <div class="lg-row"><span class="g s-sparta">●</span>Sparta &amp; allies</div>
       <div class="lg-row"><span class="g s-persia">●</span>Persia</div>
-      <div class="lg-row"><span class="g s-none">●</span>Other figure</div>
+      <div class="lg-row"><span class="g s-none">●</span>Neither, or not given</div>
       <div class="lg-sep"></div>
       <div class="lg-row"><span class="g t-event">◆</span>Event</div>
-      <div class="lg-row"><span class="g t-polity">◎</span>Polity</div>
+      <div class="lg-row"><span class="g t-polity">◎</span>State or people</div>
       <div class="lg-row"><span class="g t-work">■</span>Work</div>
       <div class="lg-sep"></div>
       <div class="lg-row"><span class="ln solid"></span>commanded · wrote</div>
@@ -89,18 +102,18 @@
       <div id="path-result"></div>
     </section>
 
-    <aside id="panel" aria-label="Details" aria-live="polite"></aside>
-    <div id="hovercard" role="tooltip"></div>
+    <aside id="panel" aria-label="Card" inert></aside>
+    <div id="hovercard" aria-hidden="true"></div>
     <div id="toast" role="status"></div>
 
-    <div id="intro">
+    <div id="intro" role="region" aria-label="Introduction">
       <div class="intro-card">
         <div class="kicker">An explorable knowledge graph</div>
         <h1>The Peloponnesian War</h1>
         <p class="intro-lead" id="intro-lead"></p>
         <p class="stats"></p>
         <ul class="howto">
-          <li><b>Click</b> a node to focus its neighbourhood; <b>double-click</b> to expand outward.</li>
+          <li><b>Click</b> a node to focus its neighbourhood; <b>double-click</b> another to add its connections.</li>
           <li>Athens pulls to the left, Sparta to the right; time runs from top to bottom.</li>
           <li><b>Six degrees</b> traces the shortest documented chain between any two figures.</li>
         </ul>
@@ -108,19 +121,20 @@
       </div>
     </div>
 
-    <div id="about" hidden>
-      <div class="about-card" role="dialog" aria-labelledby="about-h">
+    <dialog id="about" aria-labelledby="about-h">
+      <div class="about-card">
         <button class="close" aria-label="Close">×</button>
         <div class="kicker">About the data</div>
         <h2 id="about-h">Every fact comes from Wikipedia</h2>
         <p id="about-counts"></p>
-        <p><b>What becomes a node.</b> Figures are the members of Wikipedia’s categories <i>People</i>, <i>Athenians</i> and <i>Spartans of the Peloponnesian War</i>, plus figures those articles link to whose Wikipedia-stated lifespans overlap 431–404 BC. Events are the <i>Battles</i> and <i>Naval battles of the Peloponnesian War</i> categories and the war’s campaign navbox, plus linked events dated 446–399 BC. Polities are every combatant named in a battle infobox. Works are plays and histories dated 431–380 BC whose author is a figure in the graph.</p>
+        <p><b>What becomes a node.</b> Figures are the members of Wikipedia’s categories <i>People</i>, <i>Athenians</i> and <i>Spartans of the Peloponnesian War</i>, plus figures those articles link to whose Wikipedia-stated lifespans overlap 431–404 BC. Events are the <i>Battles</i> and <i>Naval battles of the Peloponnesian War</i> categories and the war’s campaign navbox, plus linked events dated 446–399 BC. City-states and peoples are combatants named in battle infoboxes, under the name used there: at least two battles, or often linked in the other articles. Works are plays, speeches and histories by a figure in the graph that Wikipedia dates to 431–399 BC, and Thucydides’ undated <i>History</i>.</p>
         <p><b>What becomes a connection.</b> <i>Commanded</i> and <i>fought</i> come from battle infoboxes (with Wikipedia’s killed-in-action, captured and executed markers). <i>Wrote</i> comes from work infoboxes. <i>Allegiance</i> comes from categories and infoboxes. <i>Linked in prose</i> means one article links to another inside a sentence; that sentence is shown as evidence.</p>
         <p><b>Sides.</b> A figure’s side comes from the <i>Athenians</i> / <i>Spartans of the Peloponnesian War</i> categories, from an infobox allegiance, or from a short description (“Athenian general”). Failing those, it comes from the side the figure commanded on in battle infoboxes. A city-state’s side is the principal belligerent it most often fought alongside in the war’s battle infoboxes. Each card states which rule applied. Alliances shifted during the war, so a side is a summary, not a verdict.</p>
-        <p><b>Text.</b> Bios are each article’s first paragraph; stories are a paragraph from a named section; “Did you know” hooks are from Wikipedia’s main-page feature, recorded on article talk pages. Every card links the exact revision it was taken from. Dates are parsed from infoboxes, short descriptions and lead parentheticals; “c.” marks approximate dates.</p>
+        <p><b>Text.</b> Bios are each article’s first paragraph, without pronunciation guides; stories are a paragraph from a named section; “Did you know” hooks are from Wikipedia’s main-page feature, recorded on article talk pages. Every card and quotation links the exact revision it was taken from.</p>
+        <p><b>Dates.</b> Lives are given as the article’s opening line or infobox words them (“before c. 432 – 407 BC”). Reigns and terms of office are shown as activity, never as a lifespan, and nothing is filled in where Wikipedia gives no date: on the timeline such bars trail off. A work’s date comes with the sentence that states it. The phases of the war are dated as in the main article.</p>
         <p><b>Images.</b> Only Wikimedia Commons files licensed public domain or CC0 are used, credited on each card. Illustrations labelled “AI illustration” are generated by an image model (named on each card), from a prompt built only from the node’s Wikipedia title and short description. They are decorative, not historical evidence.</p>
       </div>
-    </div>
+    </dialog>
   </main>
 
   <footer class="colophon">

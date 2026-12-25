@@ -6,9 +6,11 @@ export type Side = "athens" | "sparta" | "persia" | null;
 export type EdgeType = "commanded" | "fought" | "wrote" | "allegiance" | "mentions";
 
 export interface RawNode {
-  id: string; type: NodeType; title: string; desc?: string; bio?: string; lead?: string;
-  story?: string; story_section?: string; dyk?: string; side?: Side; side_src?: string; phase?: string;
+  id: string; type: NodeType; title: string; label?: string; desc?: string; bio?: string;
+  story?: string; story_section?: string; dyk?: string; side?: Side; side_src?: string;
+  dates?: string; date_src?: string; // Wikipedia's wording, and the sentence a work's date comes from
   birth?: number | null; death?: number | null; birth_approx?: boolean; death_approx?: boolean;
+  active_start?: number | null; active_end?: number | null;
   start?: number | null; end?: number | null; approx?: boolean; result?: string; location?: string;
   url: string; revid: number;
   img?: { url: string; thumb?: string; page: string; license: string; artist?: string; w?: number; h?: number } | null;
@@ -16,15 +18,15 @@ export interface RawNode {
 }
 export interface RawEdge {
   source: string; target: string; type: EdgeType; side?: string; flags?: string[];
-  weight?: number; evidence?: string | null; evidence_url?: string; section?: string;
+  weight?: number; evidence?: string | null;
 }
 export interface War { title: string; desc: string; lead: string; start: number; end: number; url: string; revid: number; phases?: Phase[] }
-export interface Phase { name: string; start: number; end: number }
+export interface Phase { name: string; start: number; end: number; src?: string }
 export interface Graph { war: War; nodes: RawNode[]; edges: RawEdge[] }
 
 export interface GNode extends RawNode {
   deg: number; r: number; links: GLink[]; nbrs: Set<GNode>;
-  appear: number; // year (negative = BC) from which the node "exists" in time
+  appear: number; // first documented year (negative = BC); when the replay shows the node
   x: number; y: number; vx?: number; vy?: number; fx?: number | null; fy?: number | null;
   index?: number;
 }
@@ -34,7 +36,7 @@ export interface GLink {
 }
 
 export const TYPE_LABEL: Record<NodeType, string> = {
-  person: "Figure", event: "Event", polity: "Polity", work: "Work",
+  person: "Figure", event: "Event", polity: "State or people", work: "Work",
 };
 export const SIDE_LABEL: Record<string, string> = {
   athens: "Athens & allies", sparta: "Sparta & allies", persia: "Persia",
@@ -45,7 +47,17 @@ export function fmtYear(y: number | null | undefined, approx = false): string {
   return `${approx ? "c. " : ""}${Math.abs(y)}${y < 0 ? " BC" : " AD"}`;
 }
 
-export function dateLine(n: RawNode): string {
+/** City-states go by the name the battle infoboxes use (Corcyra), not the article title (Corfu). */
+export const nameOf = (n: RawNode) => n.label ?? n.title;
+
+/** The exact article revision a text was taken from. */
+export const revisionUrl = (n: RawNode) => `${n.url}?oldid=${n.revid}`;
+
+/** Dates as Wikipedia words them ("before c. 432 – 407 BC", "November 411 BC"). */
+export const dateLine = (n: RawNode) => n.dates ?? shortDate(n);
+
+/** Dates as plain years, for lists. */
+export function shortDate(n: RawNode): string {
   if (n.type === "person") {
     if (n.birth != null && n.death != null)
       return `${n.birth_approx ? "c. " : ""}${Math.abs(n.birth)}–${n.death_approx ? "c. " : ""}${Math.abs(n.death)} BC`;
@@ -61,16 +73,29 @@ export function dateLine(n: RawNode): string {
   return "";
 }
 
-export async function fetchGraph(): Promise<{ graph: Graph; source: "database" | "snapshot" }> {
+export type Source = "database" | "snapshot";
+
+/** Neon through /api/graph; the snapshot of the same data if that fails or is slow to answer. */
+export async function fetchGraph(patience = 4000): Promise<{ graph: Graph; source: Source }> {
+  const get = async (url: string, source: Source) => {
+    const r = await fetch(url); // "/api/graph" matches the <link rel="preload"> in index.html
+    if (!r.ok) throw new Error(`${url}: ${r.status}`);
+    const graph: Graph = await r.json();
+    if (!graph?.nodes?.length) throw new Error(`${url}: empty`);
+    return { graph, source };
+  };
+  const live = get("/api/graph", "database");
+  const slow = new Promise<never>((_, no) => setTimeout(() => no(new Error("slow")), patience));
   try {
-    const r = await fetch("/api/graph"); // matches the <link rel="preload"> in index.html
-    if (r.ok) {
-      const g = await r.json();
-      if (g?.nodes?.length) return { graph: g, source: "database" };
-    }
-  } catch { /* fall through to the static snapshot */ }
-  const r = await fetch("/graph.json");
-  return { graph: await r.json(), source: "snapshot" };
+    return await Promise.race([live, slow]);
+  } catch {
+    return Promise.any([get("/graph.json", "snapshot"), live]);
+  }
+}
+
+export interface PathOptions {
+  viaPolities?: boolean; // may a city-state be a link in the chain?
+  strongOnly?: boolean;  // battles and authorship only, no prose links
 }
 
 export class Model {
@@ -78,8 +103,6 @@ export class Model {
   links: GLink[] = [];
   byId = new Map<string, GNode>();
   war: War;
-  minYear = -470;
-  maxYear = -370;
 
   constructor(g: Graph) {
     this.war = g.war;
@@ -119,36 +142,53 @@ export class Model {
         : n.type === "work" ? 3.8 + Math.sqrt(n.deg) * 0.8
         : 3.6 + Math.sqrt(n.deg) * 1.15;
     }
-    // When does a node enter the story? Events/works: their year. People: birth,
-    // else 40 years before death, else their earliest dated connection.
+    // The replay shows a node from its first documented year, never from a guessed birth.
+    // Undated works (Thucydides' History) come in with the war; city-states are always there.
     for (const n of this.nodes) {
-      if (n.type === "event" || n.type === "work") n.appear = n.start ?? -Infinity;
+      if (n.type === "polity") n.appear = -Infinity;
+      else if (n.type === "person") n.appear = Math.min(...this.documentedYears(n), Infinity);
+      else n.appear = n.start ?? this.war.start;
+      if (n.appear === Infinity) n.appear = this.war.start;
     }
-    for (const n of this.nodes) {
-      if (n.type !== "person") continue;
-      if (n.birth != null) n.appear = n.birth;
-      else if (n.death != null) n.appear = n.death - 40;
-      else {
-        const ys = [...n.nbrs].filter((m) => m.type === "event" && m.start != null).map((m) => m.start!);
-        n.appear = ys.length ? Math.min(...ys) - 10 : -Infinity;
-      }
-    }
-    const years = this.nodes.flatMap((n) => [n.birth, n.death, n.start, n.end]).filter((y): y is number => y != null);
-    this.minYear = Math.max(-500, Math.min(...years) - 2);
-    this.maxYear = Math.min(-340, Math.max(...years) + 2);
+  }
+
+  /** The phase of the war a dated event falls in, by the main article's dates. */
+  phaseOf(n: GNode): string | undefined {
+    if (n.type !== "event" || n.start == null) return undefined;
+    const p = this.war.phases?.find((x) => n.start! >= x.start && (n.end ?? n.start!) <= x.end);
+    return p && p.name !== n.title ? p.name : undefined;
+  }
+
+  /** Dated battles a figure commanded in and works they wrote (not mere mentions). */
+  career(n: GNode): { node: GNode; link: GLink }[] {
+    return n.links
+      .filter((l) => l.types.has("commanded") || l.types.has("fought") || l.types.has("wrote"))
+      .map((link) => ({ node: link.source === n ? link.target : link.source, link }))
+      .filter(({ node }) => (node.type === "event" || node.type === "work") && node.start != null)
+      .sort((a, b) => a.node.start! - b.node.start!);
+  }
+
+  /** Every year Wikipedia ties a figure to: birth, death, reign or floruit, career; failing
+   *  those, the events their article is linked with. */
+  documentedYears(n: GNode): number[] {
+    const own = [n.birth, n.death, n.active_start, n.active_end,
+      ...this.career(n).flatMap(({ node }) => (node.type === "event" ? [node.start, node.end] : [node.start]))]
+      .filter((y): y is number => y != null);
+    if (own.length) return own;
+    return [...n.nbrs].filter((m) => m.type === "event" && m.start != null).map((m) => m.start!);
   }
 
   linkBetween(a: GNode, b: GNode): GLink | undefined {
     return a.links.find((l) => l.source === b || l.target === b);
   }
 
-  /** All shortest paths (up to `limit`) between two nodes, BFS over permitted nodes. */
-  shortestPaths(from: GNode, to: GNode, opts: { viaPolities: boolean; viaWorks: boolean; strongOnly?: boolean }, limit = 24): GNode[][] {
-    const ok = (n: GNode) => n === to || n === from ||
-      ((opts.viaPolities || n.type !== "polity") && (opts.viaWorks || n.type !== "work"));
+  /** All shortest paths between two nodes (up to `limit`), best-documented first. */
+  shortestPaths(from: GNode, to: GNode, opts: PathOptions = {}, limit = 200): GNode[][] {
+    if (from === to) return [];
+    const ok = (n: GNode) => n === to || n === from || opts.viaPolities || n.type !== "polity";
     const linkOk = (l: GLink) => {
       if (opts.strongOnly && !(l.types.has("commanded") || l.types.has("fought") || l.types.has("wrote") || (opts.viaPolities && l.types.has("allegiance")))) return false;
-      return !(l.types.size === 1 && l.types.has("allegiance")) || opts.viaPolities;
+      return !(l.types.size === 1 && l.types.has("allegiance")) || !!opts.viaPolities;
     };
     const dist = new Map<GNode, number>([[from, 0]]);
     const parents = new Map<GNode, GNode[]>();
@@ -175,7 +215,8 @@ export class Model {
       for (const p of parents.get(n) ?? []) walk(p, [n, ...acc]);
     };
     walk(to, []);
-    return out;
+    const strength = (p: GNode[]) => p.slice(1).reduce((s, n, i) => s + this.linkBetween(p[i], n)!.strength, 0);
+    return out.map((p) => [strength(p), p] as const).sort((a, b) => b[0] - a[0]).map(([, p]) => p);
   }
 
   search(q: string, types?: NodeType[], limit = 8): GNode[] {
@@ -184,13 +225,12 @@ export class Model {
     const scored: [number, GNode][] = [];
     for (const n of this.nodes) {
       if (types && !types.includes(n.type)) continue;
-      const t = norm(n.title);
       let score = -1;
-      if (t === s) score = 100;
-      else if (t.startsWith(s)) score = 80;
-      else if (t.split(/[\s(,-]+/).some((w) => w.startsWith(s))) score = 60;
-      else if (t.includes(s)) score = 40;
-      else if (norm(n.desc ?? "").includes(s)) score = 15;
+      for (const t of new Set([norm(nameOf(n)), norm(n.title)])) {
+        score = Math.max(score, t === s ? 100 : t.startsWith(s) ? 80
+          : t.split(/[\s(,-]+/).some((w) => w.startsWith(s)) ? 60 : t.includes(s) ? 40 : -1);
+      }
+      if (score < 0 && norm(n.desc ?? "").includes(s)) score = 15;
       if (score >= 0) scored.push([score + Math.min(n.deg, 30) / 3, n]);
     }
     return scored.sort((a, b) => b[0] - a[0]).slice(0, limit).map((x) => x[1]);

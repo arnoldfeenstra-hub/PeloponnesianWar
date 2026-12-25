@@ -1,84 +1,219 @@
 {
- "base": "https://peloponnesian-war-fean.vercel.app",
- "at": "2026-09-25T14:45:19.374Z",
+ "base": "http://localhost:4173",
+ "at": "2026-12-25T19:19:22.054Z",
  "results": [
   {
-   "name": "data loads",
+   "name": "the whole dataset loads",
    "ok": true,
-   "detail": "229 nodes, 1244 links from database; server: html 53 ms, js 55 ms, api 71 ms (page interactive in 1252 ms)"
+   "detail": "223 nodes from the snapshot, ready in 684 ms"
   },
   {
-   "name": "graph physics frame rate",
+   "name": "zooming and moving nodes are smooth",
    "ok": true,
-   "detail": "{\"fps\":60,\"p95\":17,\"frames\":149}"
+   "detail": "60 and 60 fps"
   },
   {
-   "name": "graph zoom frame rate",
+   "name": "tracing a route is smooth",
    "ok": true,
-   "detail": "{\"fps\":54,\"p95\":33,\"frames\":119}"
+   "detail": "51 fps"
   },
   {
-   "name": "search selects & focuses",
+   "name": "if the database fails, the snapshot serves",
    "ok": true,
-   "detail": "{\"hash\":\"#graph/brasidas\",\"title\":\"Brasidas\",\"focus\":24}"
+   "detail": ""
   },
   {
-   "name": "hover card",
+   "name": "six degrees can start from the second figure",
    "ok": true,
-   "detail": "Cleon"
+   "detail": ""
   },
   {
-   "name": "double-click expands",
+   "name": "a shared link opens with every connection in view",
    "ok": true,
-   "detail": "24 → 30"
+   "detail": "none cut off"
   },
   {
-   "name": "six degrees pericles → lysander",
+   "name": "the chart fits beside the card",
    "ok": true,
-   "detail": "2 degrees: Pericles → Adeimantus (son of Leucolophides) → Lysander"
+   "detail": ""
   },
   {
-   "name": "six degrees socrates → tissaphernes",
+   "name": "career lines are exactly the battles commanded",
    "ok": true,
-   "detail": "2 degrees: Socrates → Alcibiades → Tissaphernes"
+   "detail": "429, 425, 424, 423, 422"
   },
   {
-   "name": "six degrees aristophanes → gylippus",
+   "name": "shortest route pericles to lysander",
    "ok": true,
-   "detail": "2 degrees: Aristophanes → Alcibiades → Gylippus"
+   "detail": "2: pericles → alcibiades → lysander"
   },
   {
-   "name": "path animation frame rate",
+   "name": "shortest route hermippus to thorax-of-lacedaemonia",
    "ok": true,
-   "detail": "{\"fps\":58,\"p95\":17,\"frames\":87}"
+   "detail": "4: hermippus → aristophanes → alcibiades → lysander → thorax-of-lacedaemonia"
   },
   {
-   "name": "wander follows real links",
+   "name": "dragging the axis sets the year and counts only known lives",
    "ok": true,
-   "detail": "history-of-the-peloponnesian-war → battle-of-delium → peace-of-nicias → brasidas"
+   "detail": "421 BC: Year 11 of the war · 28 of the 34 figures with known birth and death dates were alive"
   },
   {
-   "name": "graph year filter",
+   "name": "arrow keys move the year",
    "ok": true,
-   "detail": "182 nodes visible as of 421 BC"
+   "detail": ""
   },
   {
-   "name": "timeline scrub",
+   "name": "no route gylon to epicles-admiral, and it says so",
    "ok": true,
-   "detail": "{\"year\":-421,\"readout\":\"421 BC\",\"note\":\"Year 11 of the war · 74 figures within their known lifespans\",\"future\":42}"
+   "detail": ""
   },
   {
-   "name": "timeline playback frame rate",
+   "name": "Escape dismisses the introduction",
    "ok": true,
-   "detail": "{\"fps\":60}"
+   "detail": ""
   },
   {
-   "name": "no console errors or failed requests",
+   "name": "shortest route menon-ii-of-pharsalus to chrysis-priestess",
    "ok": true,
-   "detail": "ignored: 0 font/api requests"
+   "detail": "4: menon-ii-of-pharsalus → plato → xenophon → thucydides → chrysis-priestess"
   },
   {
-   "name": "mobile: no horizontal overflow",
+   "name": "phone: the whole web fits, nothing scrolls sideways",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a closed card is out of reach of the keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "About opens as a dialog that holds the focus",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the map is the same on every visit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "events sit by their year line",
+   "ok": true,
+   "detail": "median 0.4 years off, at most 2.2"
+  },
+  {
+   "name": "Play advances, and stops when you leave",
+   "ok": true,
+   "detail": "3 years in 1.5 s"
+  },
+  {
+   "name": "Escape closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the route is clear of the panel",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a fruitless search says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clicking empty ground keeps the route",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: a tap opens the card above the visible web",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "if it hangs, the snapshot takes over",
+   "ok": true,
+   "detail": "4847 ms"
+  },
+  {
+   "name": "if both are gone, it says so and offers a retry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "search flies to a node and opens its card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reduced motion is respected",
+   "ok": true,
+   "detail": "0 redraws"
+  },
+  {
+   "name": "hovering shows a card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: a double tap expands",
+   "ok": true,
+   "detail": "70 to 82"
+  },
+  {
+   "name": "phone: the timeline’s toolbar is compact and no name is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "double-click adds a node’s connections to the view",
+   "ok": true,
+   "detail": "24 + Cleon’s = 44, shown 44"
+  },
+  {
+   "name": "“as of 430 BC” hides what came later",
+   "ok": true,
+   "detail": "104 of 223 shown"
+  },
+  {
+   "name": "a search result is never left hidden by the year",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: a route is clear of its panel",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the finished route comes to rest, at full sharpness",
+   "ok": true,
+   "detail": "0 redraws a second"
+  },
+  {
+   "name": "the same figure twice is explained",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Wander only follows documented links",
+   "ok": true,
+   "detail": "battle-of-aegospotami → battle-of-arginusae → cyrus-the-younger → alcibiades → tissaphernes → agesilaus-ii"
+  },
+  {
+   "name": "Surprise me finds a pair",
+   "ok": true,
+   "detail": "Athenaeus of Sparta to Salynthius"
+  },
+  {
+   "name": "city-states go by their ancient name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no script errors anywhere",
    "ok": true,
    "detail": ""
   }

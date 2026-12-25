@@ -5,19 +5,25 @@ let pool: pg.Pool | undefined;
 
 export default async function handler(_req: unknown, res: any) {
   const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
-  if (!url) {
-    res.status(503).json({ error: "DATABASE_URL not configured" });
+  // Previews share production's database; answering 503 makes them show their own snapshot.
+  if (!url || process.env.VERCEL_ENV === "preview") {
+    res.setHeader("Cache-Control", "no-store");
+    res.status(503).json({ error: url ? "preview deployments use their own snapshot" : "DATABASE_URL not configured" });
     return;
   }
-  const local = /@(localhost|127\.0\.0\.1)[:/]|sslmode=disable/.test(url);
-  pool ??= new pg.Pool({ connectionString: url, max: 2, ssl: local ? false : { rejectUnauthorized: false } });
+  pool ??= new pg.Pool({
+    connectionString: url.replace(/sslmode=(require|prefer|verify-ca)\b/, "sslmode=verify-full"),
+    max: 2, connectionTimeoutMillis: 6000, query_timeout: 6000,
+  });
   try {
     const graph = await loadGraph(pool);
-    res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+    // The data only changes with a deployment, and each deployment starts with an empty cache.
+    res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=604800");
     res.status(200).json(graph);
   } catch (err) {
     // Log the message only: never the connection string.
     console.error("graph query failed:", (err as Error).message?.replace(/postgres(ql)?:\/\/\S+/g, "<redacted>"));
+    res.setHeader("Cache-Control", "no-store");
     res.status(500).json({ error: "database query failed" });
   }
 }
