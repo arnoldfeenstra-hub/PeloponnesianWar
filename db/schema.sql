@@ -64,6 +64,40 @@ CREATE TABLE IF NOT EXISTS edges (
 CREATE INDEX IF NOT EXISTS edges_source ON edges(source);
 CREATE INDEX IF NOT EXISTS edges_target ON edges(target);
 
+-- The map (pipeline/places.py). Coordinates are Wikipedia's; forces and losses are infobox lines.
+CREATE TABLE IF NOT EXISTS places (
+  id       text PRIMARY KEY,
+  name     text NOT NULL,             -- as the war's articles call it (Cnidus, not Knidos)
+  lon      double precision NOT NULL, lat double precision NOT NULL,
+  node_id  text REFERENCES nodes(id) ON DELETE CASCADE,
+  title    text NOT NULL,             -- the article the coordinates come from
+  wiki_url text NOT NULL, wiki_revid bigint NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS map_events (
+  event_id text PRIMARY KEY REFERENCES nodes(id) ON DELETE CASCADE,
+  ord      int NOT NULL,              -- by year, then the war's campaign list on Wikipedia
+  kind     text NOT NULL CHECK (kind IN ('land','sea','siege','event')),
+  lon      double precision NOT NULL, lat double precision NOT NULL,
+  placed   text REFERENCES places(id), -- set when the event's own article has no coordinates
+  won      int,                       -- side 1 or 2 by the infobox result; 0 = neither
+  sides    jsonb                      -- [{names, side, strength[], losses[], count}]
+);
+
+CREATE TABLE IF NOT EXISTS routes (
+  id       text PRIMARY KEY,
+  ord      int NOT NULL,
+  event_id text REFERENCES nodes(id) ON DELETE CASCADE,
+  node_id  text REFERENCES nodes(id) ON DELETE CASCADE,
+  after_id text REFERENCES nodes(id),
+  year     int NOT NULL,
+  side     text, travel text NOT NULL CHECK (travel IN ('land','sea')),
+  who      text NOT NULL,
+  path     jsonb NOT NULL,            -- [[lon, lat]]; between the stops the course is schematic
+  stops    jsonb NOT NULL,            -- the points of the path the quotes name
+  quotes   jsonb NOT NULL             -- [{node, text}], verbatim from that article's cited revision
+);
+
 CREATE TABLE IF NOT EXISTS meta (
   key   text PRIMARY KEY,
   value jsonb NOT NULL

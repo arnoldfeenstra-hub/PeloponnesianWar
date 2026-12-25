@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
+import { course, project, unpack, type XY } from "../src/geo.ts";
 import { dateLine, Model, nameOf, type Graph, type PathOptions } from "../src/data.ts";
 
 const raw: Graph = JSON.parse(fs.readFileSync(new URL("../public/graph.json", import.meta.url), "utf8"));
@@ -76,4 +77,45 @@ test("search finds a city by either name, ignores accents, and ranks names over 
   assert.equal(top("athens"), "classical-athens");
   assert.equal(top("ALCÍBIADES"), "alcibiades");
   assert.equal(top("zzz"), undefined);
+});
+
+// ---------------------------------------------------------------- the map
+const ground = JSON.parse(fs.readFileSync(new URL("../public/map/land.json", import.meta.url), "utf8"));
+const rings: XY[][] = ground.land.map((r: number[]) => unpack(r, ground.q).map(project));
+const onLand = ([x, y]: XY) => {
+  let inside = false;
+  for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++)
+    if (r[i][1] > y !== r[j][1] > y && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) inside = !inside;
+  return inside;
+};
+
+test("the ground is where it should be", () => {
+  for (const [name, at, land] of [["Sparta", [22.4236, 37.0819], true], ["Olympus", [22.35, 40.085], true], ["Syracuse’s hinterland", [15.1, 37.1], true],
+    ["mid-Aegean", [25.1, 38.75], false], ["Ionian Sea", [18.6, 38.1], false]] as [string, XY, boolean][])
+    assert.equal(onLand(project(at)), land, name);
+});
+
+test("fleets keep to the water", () => {
+  let sea = 0;
+  for (const r of raw.map.routes.filter((x) => x.by === "sea")) {
+    const ends = r.stops.map((s) => project(r.path[s.i])); // a city's own coordinates lie ashore
+    const dry = course(r.path).filter((p) => onLand(p) && !ends.some((e) => Math.hypot(e[0] - p[0], e[1] - p[1]) < (/Sparta/.test(r.stops[0].name) ? 40 : 14)));
+    assert.deepEqual(dry, [], r.id);
+    sea++;
+  }
+  assert.ok(sea > 15);
+});
+
+test("the map only places what the graph holds", () => {
+  const ids = new Set(raw.nodes.map((n) => n.id));
+  for (const e of raw.map.events) assert.ok(ids.has(e.id), e.id);
+  for (const r of raw.map.routes) {
+    assert.ok(ids.has((r.event ?? r.node)!), r.id);
+    assert.ok(r.quotes.length > 0 && r.stops.length > 0, r.id);
+  }
+  // spot checks against the infoboxes
+  const force = (id: string) => raw.map.events.find((e) => e.id === id)!.sides!.map((s) => [s.side, s.count?.lo]);
+  assert.deepEqual(force("battle-of-arginusae"), [["sparta", 120], ["athens", 155]]);
+  assert.deepEqual(force("battle-of-abydos"), [["athens", 92], ["sparta", 97]]);
+  assert.deepEqual(force("battle-of-tanagra-426-bc"), [["athens", 2000], ["sparta", undefined]]);
 });

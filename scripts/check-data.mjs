@@ -65,8 +65,36 @@ for (const a of art) {
   else if (!fs.existsSync("public" + a.url)) bad(a.node_id, `missing artwork file ${a.url}`);
 }
 
+// ---------------------------------------------------------------- the map
+const map = JSON.parse(fs.readFileSync("data/map.raw.json", "utf8"));
+const P = new Map(map.places.map((p) => [p.id, p]));
+const onMap = ([lon, lat]) => lon > 11 && lon < 31 && lat > 34 && lat < 42.5;
+for (const p of map.places) {
+  if (!onMap(p.at)) bad(p.id, `placed at ${p.at}`);
+  if (!p.revid || !p.url.startsWith("https://en.wikipedia.org/wiki/")) bad(p.id, "place without its article");
+  if (p.node && !N.has(p.node)) bad(p.id, "place of a node that is not in the graph");
+}
+for (const e of map.events) {
+  const n = N.get(e.id);
+  if (n?.type !== "event") { bad(e.id, "on the map but not an event"); continue; }
+  if (!onMap(e.at)) bad(e.id, `placed at ${e.at}`);
+  if (e.placed && String(P.get(e.placed)?.at) !== String(e.at)) bad(e.id, `not where ${e.placed} is`);
+  for (const s of e.sides ?? []) {
+    if (!s.names.length) bad(e.id, "a side without a name");
+    for (const l of [...s.strength, ...s.losses]) if (/\{\{|\}\}|\[\[|\]\]|\||<|@@/.test(l.t)) bad(e.id, `markup left in “${l.t}”`);
+    const text = s.strength.map((l) => l.t).join("; ").replaceAll(",", "");
+    for (const v of s.count?.parts ?? (s.count ? [s.count.lo] : [])) if (!text.includes(String(v))) bad(e.id, `${v} is not in “${text}”`);
+  }
+  if (e.won && !/victory/i.test(n.result)) bad(e.id, `a winner, but the result reads “${n.result}”`);
+}
+for (const r of map.routes) {
+  if (!N.has(r.event ?? r.node)) bad(r.id, "movement of nobody");
+  if (!r.quotes.length || r.quotes.some((q) => !N.has(q.node) || !q.text)) bad(r.id, "movement without a source sentence");
+  if (!r.path.every(onMap) || r.stops.some((s) => s.i >= r.path.length)) bad(r.id, "path off the map");
+}
+
 if (problems.length) {
   console.error(`check-data: ${problems.length} problem(s)\n  ` + problems.join("\n  "));
   process.exit(1);
 }
-console.log(`check-data: ok (${g.nodes.length} nodes, ${g.edges.length} edges, ${art.length} artworks)`);
+console.log(`check-data: ok (${g.nodes.length} nodes, ${g.edges.length} edges, ${art.length} artworks; ${map.places.length} places, ${map.events.length} events and ${map.routes.length} movements on the map)`);

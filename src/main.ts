@@ -2,9 +2,10 @@ import "./style.css";
 import { esc, glyph, glyphHero, hopHtml, hopSentence, hoverHtml, panelHtml } from "./card";
 import { dateLine, fetchGraph, Model, nameOf, shortDate, TYPE_LABEL, type GNode, type NodeType, type Source } from "./data";
 import { GraphView } from "./graph";
+import { MapView } from "./map";
 import { TimelineView } from "./timeline";
 
-type View = "graph" | "timeline" | "path";
+type View = "graph" | "map" | "timeline" | "path";
 
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector(s) as T;
 const SITE = document.title;
@@ -13,6 +14,9 @@ const store = {
   get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k: string, v: string) { try { localStorage.setItem(k, v); } catch { /* private window */ } },
 };
+
+/** One part of a link. A mangled one is taken as it stands, and then simply matches nothing. */
+const decode = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
 
 async function boot() {
   const { graph, source } = await fetchGraph();
@@ -23,6 +27,7 @@ class App {
   view: View = "graph";
   graph: GraphView;
   timeline: TimelineView;
+  map: MapView;
   selected: GNode | null = null;
   pathFrom: GNode | null = null;
   pathTo: GNode | null = null;
@@ -36,7 +41,7 @@ class App {
   constructor(public model: Model, public source: Source) {
     const hash = location.hash;
     // a shared link to a figure or a route goes straight there
-    if (store.get("intro") || /^#(graph|timeline|path)\/./.test(hash)) document.body.classList.add("intro-done");
+    if (store.get("intro") || /^#(graph|map|timeline|path)\/./.test(hash)) document.body.classList.add("intro-done");
     this.graph = new GraphView($("#graph-view"), model, {
       onHover: (n, x, y) => this.hover(n, x, y),
       onClick: (n) => this.pick(n),
@@ -45,6 +50,16 @@ class App {
     this.timeline = new TimelineView($("#timeline-view"), model, {
       onHover: (n, x, y) => this.hover(n, x, y),
       onClick: (n) => this.pick(n),
+    });
+    this.map = new MapView($("#map-view"), model, {
+      onHover: (n, x, y) => this.hover(n, x, y),
+      onPick: (n) => this.pick(n),
+      onStop: (id) => {
+        this.closePanel();
+        history.replaceState(null, "", `#map${id ? "/" + id : ""}`);
+        this.mapMoved();
+      },
+      onCard: (n) => this.openPanel(n),
     });
     this.fillStats();
     this.bindChrome();
@@ -55,7 +70,7 @@ class App {
     this.route();
     document.body.classList.add("ready");
     // Canvas text is drawn with the web fonts: measure and draw again once they arrive.
-    document.fonts?.ready.then(() => { this.graph.fontsChanged(); if (this.view === "timeline") this.timeline.build(); });
+    document.fonts?.ready.then(() => { this.graph.fontsChanged(); if (this.view === "timeline") this.timeline.build(); this.map.readPalette(); });
   }
 
   // ------------------------------------------------------------- routing
@@ -68,8 +83,8 @@ class App {
   }
 
   route() {
-    const [v, a, b] = location.hash.replace(/^#/, "").split("/").map(decodeURIComponent);
-    const view: View = v === "timeline" ? "timeline" : v === "path" ? "path" : "graph";
+    const [v, a, b] = location.hash.replace(/^#/, "").split("/").map(decode);
+    const view: View = v === "timeline" || v === "path" || v === "map" ? v : "graph";
     this.setView(view);
     const at = (id?: string) => (id ? this.model.byId.get(id) ?? null : null);
     if (view === "path") {
@@ -80,14 +95,31 @@ class App {
       this.runPath();
       return;
     }
+    if (view === "map") {
+      const n = this.map.open(a); // a figure or a city; an event or a movement is a moment on the map itself
+      if (n) {
+        this.selected = this.timeline.selected = n;
+        this.openPanel(n);
+        if (!this.map.shows(n)) this.toast(`Wikipedia gives no place for ${nameOf(n)}`);
+      } else { this.closePanel(); this.mapMoved(); }
+      return;
+    }
     const n = at(a);
     if (n) this.select(n);
     else this.clear(false);
   }
 
+  private mapMoved() {
+    const s = this.map.stop;
+    this.selected = this.timeline.selected = s?.node ?? null;
+    document.title = s ? `${nameOf(s.node)} on the map · ${SITE}` : SITE;
+    $("#status").textContent = s ? `${nameOf(s.node)}, ${dateLine(s.node) || shortDate(s.node)}` : "The whole war on the map";
+  }
+
   private setView(v: View) {
     this.stopPlay();
     this.timeline.stop();
+    if (v !== "map") this.map.pause();
     this.hover(null);
     if (v !== this.view) $("#toast").classList.remove("on");
     if (v !== "path" && this.view === "path") this.graph.setPath(null);
@@ -97,9 +129,11 @@ class App {
       b.classList.toggle("on", b.dataset.v === v);
       if (b.dataset.v === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
-    $("#graph-view").hidden = v === "timeline";
+    $("#graph-view").hidden = v === "timeline" || v === "map";
     $("#timeline-view").hidden = v !== "timeline";
+    $("#map-view").hidden = v !== "map";
     if (v === "timeline") this.timeline.show();
+    else if (v === "map") this.map.display();
     else this.graph.resize();
   }
 
@@ -133,6 +167,12 @@ class App {
   }
 
   clear(updateHash = true) {
+    if (this.view === "map") { // the card closes; a figure's or city's map goes back to the whole war
+      const held = !!this.map.stop;
+      this.closePanel();
+      if (!held && location.hash.includes("/")) this.go("map");
+      return;
+    }
     this.selected = null;
     this.closePanel();
     this.graph.select(null);
@@ -166,10 +206,11 @@ class App {
   // ------------------------------------------------------------- side card
   private openPanel(n: GNode) {
     const p = this.panel, m = this.model;
-    p.innerHTML = panelHtml(n, m, { onTimeline: this.view === "timeline", timeline: this.timeline.shows(n) });
+    p.innerHTML = panelHtml(n, m, { view: this.view, timeline: this.timeline.shows(n), map: this.map.shows(n) });
     p.scrollTop = 0;
     p.inert = false;
     document.body.classList.add("panel-open");
+    if (this.view === "map") this.map.settle();
     document.title = `${nameOf(n)} · ${SITE}`;
     $("#status").textContent = `${nameOf(n)}, ${TYPE_LABEL[n.type].toLowerCase()}${dateLine(n) ? `, ${dateLine(n)}` : ""}. ${n.nbrs.size} connections.`;
     this.hover(null);
@@ -196,7 +237,9 @@ class App {
   private closePanel() {
     if (this.panel.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
     this.panel.inert = true;
+    const was = document.body.classList.contains("panel-open");
     document.body.classList.remove("panel-open");
+    if (was && this.view === "map") this.map.settle();
     document.title = SITE;
     this.graph?.point(null);
   }
@@ -327,9 +370,9 @@ class App {
       const root = document.documentElement.dataset;
       root.theme = (root.theme ? root.theme === "dark" : systemDark.matches) ? "light" : "dark";
       store.set("theme", root.theme);
-      this.graph.readPalette();
+      this.graph.readPalette(); this.map.readPalette();
     });
-    systemDark.addEventListener("change", () => this.graph.readPalette());
+    systemDark.addEventListener("change", () => { this.graph.readPalette(); this.map.readPalette(); });
 
     const about = $<HTMLDialogElement>("#about");
     $("#about-open").addEventListener("click", () => about.showModal());
@@ -343,7 +386,12 @@ class App {
       else if (ev.key === "Escape") {
         if (!document.body.classList.contains("intro-done")) this.dismissIntro(true);
         else if (this.view === "path") this.closePanel();
+        else if (this.view === "map" && this.map.stop && !document.body.classList.contains("panel-open")) this.go("map");
         else this.clear();
+      } else if (this.view === "map" && (ev.key === "ArrowLeft" || ev.key === "ArrowRight") && !t.closest(".mv-strip")) {
+        ev.preventDefault();
+        this.map.pause();
+        this.map.step(ev.key === "ArrowRight" ? 1 : -1);
       } else if (ev.key.toLowerCase() === "w" && this.view === "graph") this.wander();
     });
   }
@@ -422,7 +470,7 @@ class App {
     document.querySelectorAll(".stats").forEach((e) => (e.innerHTML = stats));
     $("#intro-lead").textContent = war.lead;
     const art = nodes.filter((n) => n.art && !n.img).length;
-    $("#about-counts").innerHTML = `${stats}. ${links.filter((l) => l.types.has("mentions")).length} of the connections include a sentence in which one article links another. ${nodes.filter((n) => n.img).length} cards carry a public-domain image from Wikimedia Commons${art ? ` and ${art} an AI illustration` : ""}. ${this.source === "database" ? "Served from the Neon Postgres database." : "Served from the snapshot of the Neon Postgres database."}`;
+    $("#about-counts").innerHTML = `${stats}. ${links.filter((l) => l.types.has("mentions")).length.toLocaleString("en")} of the connections include a sentence in which one article links another. ${nodes.filter((n) => n.img).length} cards carry a public-domain image from Wikimedia Commons${art ? ` and ${art} an AI illustration` : ""}. ${this.source === "database" ? "Served from the Neon Postgres database." : "Served from the snapshot of the Neon Postgres database."}`;
   }
 
   private toastTimer = 0;

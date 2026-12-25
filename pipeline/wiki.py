@@ -11,8 +11,7 @@ import urllib.parse
 
 import requests
 
-UA = ("PeloponnesianWarGraph/1.0 "
-      "(https://github.com/arnoldfeenstra-hub/PeloponnesianWar; educational data-viz)")
+UA = "history-graph-builder/1.0 (educational data visualisation; caches every response)"
 CACHE = os.path.join(os.path.dirname(__file__), ".cache")
 os.makedirs(CACHE, exist_ok=True)
 

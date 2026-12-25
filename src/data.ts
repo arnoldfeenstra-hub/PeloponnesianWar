@@ -22,7 +22,21 @@ export interface RawEdge {
 }
 export interface War { title: string; desc: string; lead: string; start: number; end: number; url: string; revid: number; phases?: Phase[] }
 export interface Phase { name: string; start: number; end: number; src?: string }
-export interface Graph { war: War; nodes: RawNode[]; edges: RawEdge[] }
+export interface Graph { war: War; nodes: RawNode[]; edges: RawEdge[]; map: MapData }
+
+// ---- the map: positions, forces and quoted movements (pipeline/places.py)
+export type LonLat = [number, number];
+/** A strength as one figure. lo/hi differ for a range; `parts` are the infobox numbers it adds up. */
+export interface Force { unit: "ships" | "men"; lo: number; hi: number; mark: "" | "~" | "+"; parts: number[] | null }
+export interface InfoLine { t: string; h?: boolean }
+export interface MapSide { names: string[]; side: Side; strength: InfoLine[]; losses: InfoLine[]; count?: Force | null }
+export interface MapEvent { id: string; kind: "land" | "sea" | "siege" | "event"; at: LonLat; placed?: string; won?: number; sides?: MapSide[] }
+export interface Place { id: string; name: string; at: LonLat; node?: string; title: string; url: string; revid: number }
+export interface Route {
+  id: string; event?: string; node?: string; after?: string; year: number; side?: Side; by: "land" | "sea"; who: string;
+  path: LonLat[]; stops: { i: number; name: string; place?: string; implied?: boolean }[]; quotes: { node: string; text: string }[];
+}
+export interface MapData { places: Place[]; events: MapEvent[]; routes: Route[] }
 
 export interface GNode extends RawNode {
   deg: number; r: number; links: GLink[]; nbrs: Set<GNode>;
@@ -103,9 +117,11 @@ export class Model {
   links: GLink[] = [];
   byId = new Map<string, GNode>();
   war: War;
+  map: MapData;
 
   constructor(g: Graph) {
     this.war = g.war;
+    this.map = g.map ?? { places: [], events: [], routes: [] };
     for (const n of g.nodes) {
       const gn = n as GNode;
       gn.deg = 0; gn.links = []; gn.nbrs = new Set(); gn.x = 0; gn.y = 0; gn.appear = -Infinity;

@@ -139,13 +139,13 @@ export class TimelineView {
     for (let y = Math.ceil(domain[0] / step) * step; y <= domain[1]; y += step) {
       const major = this.warOnly ? y % 5 === 0 : y % 10 === 0;
       el("line", { x1: x(y), x2: x(y), y1: yAxis - (major ? 7 : 4), y2: yAxis, class: "tl-tick" }, head);
-      if (major || (this.warOnly && W > 900)) {
+      if ((major || (this.warOnly && W > 900)) && x(y) < W - 38) { // the last stretch belongs to "BC"
         const t = el("text", { x: x(y), y: yAxis - 11, class: major ? "tl-ticklabel major" : "tl-ticklabel" }, head);
         t.textContent = `${-y}`;
       }
     }
     el("line", { x1: L, x2: W - R, y1: yAxis, y2: yAxis, class: "tl-axis" }, head);
-    const bc = el("text", { x: W - R, y: yAxis - 11, class: "tl-ticklabel era", "text-anchor": "end" }, head); bc.textContent = "BC";
+    const bc = el("text", { x: W - 10, y: yAxis - 11, class: "tl-ticklabel era", "text-anchor": "end" }, head); bc.textContent = "BC";
     this.cursorHead = el("g", { class: "tl-cursor" }, head) as SVGGElement;
     el("line", { x1: 0, x2: 0, y1: yAxis - 2, y2: H, class: "tl-cursor-line" }, this.cursorHead);
     el("rect", { x: -26, y: 0, width: 52, height: 18, rx: 9, class: "tl-cursor-chip" }, this.cursorHead);
@@ -157,7 +157,7 @@ export class TimelineView {
     this.links = el("g", { class: "tl-links" }, body) as SVGGElement;
     const measure = document.createElement("canvas").getContext("2d")!;
     const RH = 17;
-    type Placed = { n: GNode; row: number; x0: number; x1: number; label: boolean };
+    type Placed = { n: GNode; row: number; x0: number; x1: number; label: boolean; left: boolean };
     const packLane = (list: GNode[], labelFn: (n: GNode) => string, font: string, maxRows: number): Placed[] => {
       measure.font = font;
       const rows: [number, number][][] = Array.from({ length: maxRows }, () => []);
@@ -166,32 +166,38 @@ export class TimelineView {
       for (const n of [...list].sort((p, q) => q.deg - p.deg)) {
         const x0 = clampX(n.start!), x1 = Math.max(x0, clampX(n.end ?? n.start!));
         const lw = measure.measureText(labelFn(n)).width + 16;
-        let row = rows.findIndex((_, r) => free(r, x0 - 7, x1 + lw));
+        const left = x1 + lw > W; // no room before the edge: the name goes in front
+        const a = left ? x0 - lw : x0 - 7, b = left ? x1 + 7 : x1 + lw;
+        let row = rows.findIndex((_, r) => free(r, a, b));
         let label = true;
         if (row < 0) { label = false; row = rows.findIndex((_, r) => free(r, x0 - 7, x1 + 7)); }
         if (row < 0) { rows.push([]); row = rows.length - 1; }
-        rows[row].push([x0 - 7, label ? x1 + lw : x1 + 7]);
-        out.push({ n, row, x0, x1, label });
+        rows[row].push(label ? [a, b] : [x0 - 7, x1 + 7]);
+        out.push({ n, row, x0, x1, label, left });
       }
       return out;
     };
     const evLabel = (n: GNode) => n.title.replace(/^Battle of /, "").replace(/ \(\d+.*\)$/, "").replace(/ of \d+ BC$/, "");
     const wLabel = (n: GNode) => n.title.replace(/ \(.*\)$/, "");
-    const events = m.nodes.filter((n) => n.type === "event" && n.start != null);
-    const works = m.nodes.filter((n) => n.type === "work" && n.start != null);
+    const inRange = (n: GNode) => n.start != null && (n.end ?? n.start) >= domain[0] && n.start <= domain[1];
+    const events = m.nodes.filter((n) => n.type === "event" && inRange(n));
+    const works = m.nodes.filter((n) => n.type === "work" && inRange(n));
     const evP = packLane(events, evLabel, "500 11px Inter, system-ui, sans-serif", this.warOnly ? 6 : 5);
     const wP = packLane(works, wLabel, "italic 500 12.5px 'EB Garamond', Georgia, serif", 3);
     const evRows = Math.max(1, ...evP.map((p) => p.row + 1));
     const wRows = Math.max(1, ...wP.map((p) => p.row + 1));
     const yEvents = 30, yWorks = yEvents + evRows * RH + 30;
     const lane = (y: number, s: string) => { const t = el("text", { x: L, y, class: "tl-lane" }, body); t.textContent = s; };
+    const tag = (g: SVGGElement, p: Placed, s: string) => {
+      el("text", { x: p.left ? p.x0 - 9 : p.x1 + 9, y: 4, "text-anchor": p.left ? "end" : null }, g).textContent = s;
+    };
     lane(yEvents - 10, "EVENTS");
     lane(yWorks - 10, "WORKS");
     for (const p of evP) {
       const g = el("g", { class: `tl-item tl-event${p.n.approx ? " approx" : ""}`, transform: `translate(0,${yEvents + p.row * RH + 6})` }, body) as SVGGElement;
       if (p.x1 - p.x0 > 3) el("rect", { x: p.x0, y: -1.5, width: p.x1 - p.x0, height: 3, class: "tl-span" }, g);
       el("path", { d: `M${p.x0},-5.5 L${p.x0 + 5.5},0 L${p.x0},5.5 L${p.x0 - 5.5},0Z`, class: "tl-diamond" }, g);
-      if (p.label) { const t = el("text", { x: p.x1 + 9, y: 4 }, g); t.textContent = evLabel(p.n); }
+      if (p.label) tag(g, p, evLabel(p.n));
       this.items.set(p.n, { n: p.n, y0: p.n.start!, y1: p.n.end ?? p.n.start!, g });
       this.bindItem(g, p.n);
     }
@@ -199,7 +205,7 @@ export class TimelineView {
       const g = el("g", { class: `tl-item tl-work${p.n.approx ? " approx" : ""}`, transform: `translate(0,${yWorks + p.row * RH + 6})` }, body) as SVGGElement;
       el("rect", { x: p.x0 - 4, y: -4, width: 8, height: 8, class: "tl-square" }, g);
       if (p.x1 - p.x0 > 3) el("rect", { x: p.x0, y: -1, width: p.x1 - p.x0, height: 2, class: "tl-span" }, g);
-      if (p.label) { const t = el("text", { x: p.x1 + 9, y: 4 }, g); t.textContent = wLabel(p.n); }
+      if (p.label) tag(g, p, wLabel(p.n));
       this.items.set(p.n, { n: p.n, y0: p.n.start!, y1: p.n.end ?? p.n.start!, g });
       this.bindItem(g, p.n);
     }
@@ -248,7 +254,9 @@ export class TimelineView {
         el("rect", { x: x0, y: -3, width: Math.max(4, x1 - x0), height: 6, rx: 3, class: "tl-bar", fill: openL || openR ? `url(#${gid})` : null }, g);
         for (const { node: e } of m.career(n))
           if (e.type === "event" && e.start! >= d0 && e.start! <= d1) el("circle", { cx: x(e.start!), cy: 0, r: 2.6, class: "tl-dot" }, g);
-        const tx = el("text", { x: labelRight ? x1 + 6 : Math.max(4, x0 - w + 6), y: 4.5 }, g); tx.textContent = name;
+        const at = labelRight ? x1 + 6 : Math.max(4, x0 - w + 6);
+        if (!labelRight && at + w > x0) el("rect", { x: at - 4, y: -8, width: w - 2, height: 16, class: "tl-plate" }, g); // the name has to sit on its own bar
+        const tx = el("text", { x: at, y: 4.5 }, g); tx.textContent = name;
         this.items.set(n, { n, y0, y1, g });
         this.bindItem(g, n);
       }

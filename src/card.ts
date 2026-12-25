@@ -90,7 +90,7 @@ function chronology(n: GNode, model: Model): string {
   }).join("")}</ol></section>`;
 }
 
-export function panelHtml(n: GNode, model: Model, opts: { timeline: boolean; onTimeline: boolean }): string {
+export function panelHtml(n: GNode, model: Model, opts: { view: string; timeline: boolean; map: boolean }): string {
   const { img, art } = n;
   const hero = img
     ? `<figure class="hero"><img src="${esc(img.url)}" alt="${esc(nameOf(n))}"><figcaption>${esc((img.artist ?? "Unknown author").replace(/<[^>]+>/g, "").trim())} · ${link(img.page, `${esc(img.license)}, Wikimedia Commons`)}</figcaption></figure>`
@@ -100,11 +100,13 @@ export function panelHtml(n: GNode, model: Model, opts: { timeline: boolean; onT
   const fact = (dt: string, dd: string | undefined, note?: string | null) =>
     dd ? `<div><dt>${dt}</dt><dd>${esc(dd)}${note ? `<span class="prov">${esc(note)}</span>` : ""}</dd></div>` : "";
   const when = dateLine(n);
-  const ruled = /^(ruled|reigned|fl\.|lived)/.test(when);
+  const only = n.type === "person" ? /^(died|born) (.*)$/.exec(when) : null; // one end of a life is known
+  const life = /^(ruled|reigned|fl\.|lived)/.test(when) ? "Active" : "Lived";
   const facts = [
     n.type === "work"
       ? fact("Date", when || "Not stated", n.date_src ? `“${n.date_src}”` : null)
-      : fact(n.type === "person" ? (ruled ? "Active" : "Lived") : "Date", when),
+      : only ? fact(only[1] === "died" ? "Died" : "Born", only[2])
+      : fact(n.type === "person" ? life : "Date", when),
     fact("Result", n.result), fact("Where", n.location), fact("During", model.phaseOf(n)),
     n.side ? fact("Side", SIDE_LABEL[n.side], n.side_src) : "",
   ].join("");
@@ -125,7 +127,9 @@ export function panelHtml(n: GNode, model: Model, opts: { timeline: boolean; onT
       ${chronology(n, model)}
       <div class="actions">
         ${n.type === "person" ? `<button data-act="path">Find a path from here</button>` : ""}
-        ${opts.onTimeline ? `<button data-act="graph">Show in graph</button>` : opts.timeline ? `<button data-act="timeline">Show on timeline</button>` : ""}
+        ${opts.view === "timeline" || opts.view === "map" ? `<button data-act="graph">Show in graph</button>` : ""}
+        ${opts.map && opts.view !== "map" ? `<button data-act="map">Show on map</button>` : ""}
+        ${opts.timeline && opts.view !== "timeline" ? `<button data-act="timeline">Show on timeline</button>` : ""}
       </div>
       <section class="conns" aria-label="Connections">${connections(n, model)}</section>
       <p class="p-src">Text from the Wikipedia article ${link(revisionUrl(n), `“${esc(n.title)}” (revision ${n.revid})`)}, ${link("https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 4.0")}, shortened. ${link(n.url, "Current article ↗")}</p>

@@ -101,7 +101,48 @@ const linked = (a, b) => near(a).has(b);
   await p.close();
 }
 
+{
+  const page = await open("#map/battle-of-sybota", { deviceScaleFactor: 2 });
+  await rest(page, 2500);
+  const f = await page.evaluate(async () => {
+    const gaps = []; let last = performance.now(), on = true;
+    const tick = (t) => { gaps.push(t - last); last = t; if (on) requestAnimationFrame(tick); };
+    __app.map.step(1);
+    requestAnimationFrame(tick);
+    await new Promise((r) => setTimeout(r, 1500));
+    on = false; gaps.shift();
+    return Math.round(1000 / (gaps.reduce((a, b) => a + b, 0) / gaps.length));
+  });
+  check("flying over the map is smooth", f >= 45, `${f} fps`);
+  await page.close();
+}
+
 // ---------------------------------------------------------------- the rest side by side
+/** Go through every moment of the map; list what is hidden, cut off or missing. */
+const walk = (page) => page.evaluate(async () => {
+  const m = __app.map, bad = [], box = (e) => e.getBoundingClientRect(), stage = box(document.querySelector(".mv-stage"));
+  const hit = (a, b, p = 2) => a.left < b.right - p && a.right > b.left + p && a.top < b.bottom - p && a.bottom > b.top + p;
+  for (let i = 0; i < m.stops.length; i++) {
+    m.show(i);
+    for (let k = 0; k < 4 || m.frame; k++) await new Promise(requestAnimationFrame); // until it is drawn
+    const s = m.stop, info = box(document.querySelector(".mv-info")), say = (t) => bad.push(`${s.id}: ${t}`);
+    const cards = [...document.querySelectorAll(".mv-card")].filter((e) => e.style.display !== "none"), now = document.querySelector(".mv-mark.now .disc");
+    if (s.ev) {
+      const d = box(now);
+      if (d.left < stage.left || d.right > stage.right || d.top < stage.top || d.bottom > stage.bottom || hit(d, info)) say("marker out of sight");
+      if (cards.some((c) => hit(box(c), d))) say("card over the marker");
+      if (s.ev.sides?.some((x) => x.count) && !cards.some((c) => c.classList.contains("now"))) say("no strength card");
+    }
+    cards.forEach((c, j) => {
+      const r = box(c);
+      if (r.left < stage.left || r.right > stage.right || r.top < stage.top || r.bottom > stage.bottom || hit(r, info)) say(`card of ${c.dataset.id} cut off`);
+      if (cards.slice(j + 1).some((o) => hit(r, box(o)))) say("cards overlap");
+    });
+    const lines = [...document.querySelectorAll(".mv-line")].filter((l) => l.style.visibility !== "hidden" && l.querySelector(".who").style.display !== "none");
+    if (lines.length !== s.routes.length) say(`${lines.length} of ${s.routes.length} movements drawn and named`);
+  }
+  return { n: m.stops.length, bad };
+});
 const groups = {
   async graph() {
     const page = await open("#graph/demosthenes-general");
@@ -248,6 +289,131 @@ const groups = {
     await page.close();
   },
 
+  async map() {
+    const { events, routes, places } = data.map;
+    const page = await open("#map", { deviceScaleFactor: 2 });
+    await rest(page, 1500);
+    await shot(page, "23-map");
+    // positions: Mercator worked out here, up to the camera's own shift and scale
+    const drawn = await page.evaluate(() => [...document.querySelectorAll(".mv-mark")].map((g) => ({ id: g.dataset.id, xy: g.getAttribute("transform").match(/-?[\d.]+/g).map(Number) })));
+    const merc = ([lon, lat]) => [(lon * Math.PI) / 180, -Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))];
+    const spot = new Map(events.map((e) => [e.id, merc(e.at)])), xy = new Map(drawn.map((d) => [d.id, d.xy]));
+    const [a, b] = ["battle-of-amphipolis", "battle-of-syme"], k = (xy.get(b)[0] - xy.get(a)[0]) / (spot.get(b)[0] - spot.get(a)[0]);
+    const off = drawn.filter(({ id, xy: [x, y] }) => Math.hypot(x - xy.get(a)[0] - k * (spot.get(id)[0] - spot.get(a)[0]), y - xy.get(a)[1] - k * (spot.get(id)[1] - spot.get(a)[1])) > 34);
+    check("every event on the map stands at its coordinates", drawn.length === events.length && !off.length, `${drawn.length} markers; ${off.map((o) => o.id).join(", ") || "none out of place"}`);
+    const won = { athens: 0, sparta: 0, none: 0 };
+    for (const e of events) { const n = node.get(e.id); if (e.won && n.start >= -431 && (n.end ?? n.start) <= -404) won[e.sides[e.won - 1].side ?? "none"]++; }
+    const tally = (await page.textContent(".mi-tally")).match(/Athens (\d+).*Sparta (\d+).*others (\d+)/s)?.slice(1).map(Number);
+    check("the count of victories adds up", tally?.join() === [won.athens, won.sparta, won.none].join(), tally?.join(" / "));
+
+    // strengths, result, losses and quotes of every moment, as in the data
+    const wrong = await page.evaluate(async (evs) => {
+      const out = [], text = (n) => n.toLocaleString("en"), m = __app.map;
+      for (const e of evs) {
+        m.show(m.stops.findIndex((s) => s.id === e.id));
+        const info = document.querySelector(".mv-info").textContent;
+        for (const s of e.sides ?? []) {
+          if (s.count && !info.includes(`${text(s.count.lo)}`)) out.push(`${e.id}: strength`);
+          if (s.losses.some((l) => !info.includes(l.t))) out.push(`${e.id}: losses`);
+        }
+        for (const q of e.quotes) if (!info.includes(q)) out.push(`${e.id}: quote`);
+        if (document.querySelectorAll(".mv-info .fw").length !== (e.won ? 1 : 0)) out.push(`${e.id}: victor`);
+        const col = document.querySelector(`.mv-mark.now`).getAttribute("class").match(/s-(\w+)/)[1];
+        if (col !== (e.won ? e.sides[e.won - 1].side ?? "none" : "none")) out.push(`${e.id}: colour`);
+      }
+      return out;
+    }, events.map((e) => ({ ...e, quotes: routes.filter((r) => r.event === e.id).flatMap((r) => r.quotes.map((q) => q.text)) })));
+    check("panels give the infobox’s numbers, losses and victor, and every quote", !wrong.length, wrong.slice(0, 4).join("; ") || `${events.length} events`);
+
+    await page.evaluate(() => { location.hash = "#map/battle-of-arginusae"; });
+    await rest(page, 4500);
+    await shot(page, "24-map-arginusae");
+    check("a shared link opens a battle with its fleets", (await page.textContent(".mv-info h3")).includes("Arginusae") && (await page.$$(".mv-line")).length === routes.filter((r) => r.event === "battle-of-arginusae").length);
+    const src = await page.getAttribute(".mm blockquote a", "href");
+    check("a quote links to the revision it comes from", /oldid=\d+$/.test(src), src);
+    await page.click(".mi-next");
+    await rest(page, 300);
+    check("Next goes to the next battle, and the address follows", (await page.evaluate(() => location.hash)) === "#map/battle-of-aegospotami");
+    await page.keyboard.press("ArrowLeft");
+    check("arrow keys step through the war", (await page.evaluate(() => __app.map.stop.id)) === "battle-of-arginusae");
+
+    const strip = await (await page.$(".mv-hist")).boundingBox();
+    await page.mouse.move(strip.x + strip.width * 0.9, strip.y + 40);
+    await page.mouse.down();
+    await page.mouse.move(strip.x + 5, strip.y + 58, { steps: 12 });
+    await page.mouse.up();
+    check("dragging along the years scrubs the war", (await page.evaluate(() => __app.map.at)) === 0, await page.getAttribute(".mv-hist", "aria-valuetext"));
+    await page.click(".mv-speed"); // 2×
+    await page.click(".mv-play");
+    await rest(page, 5800);
+    const played = await page.evaluate(() => __app.map.at);
+    await page.click(".mv-regions [data-r=sicily]");
+    await rest(page, 3000);
+    check("Play advances, and stops when you take over", played >= 2 && played === await page.evaluate(() => __app.map.at), `${played} steps in 5.8 s`);
+    await page.click(".mv-play");
+    await page.evaluate(() => { location.hash = "#graph"; });
+    await rest(page, 300);
+    check("and when you leave", await page.evaluate(() => !__app.map.timer));
+
+    await page.evaluate(() => { location.hash = "#map"; });
+    await rest(page, 1800);
+    const [mx, my] = await page.evaluate(() => { const r = document.querySelector('.mv-mark[data-id="battle-of-melos"], .mv-mark[data-id="siege-of-melos"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+    await page.mouse.move(mx, my);
+    await rest(page, 250);
+    check("hovering a marker shows its card", (await page.textContent("#hovercard")).includes("Melos"));
+    await page.mouse.click(mx, my);
+    await rest(page, 1600);
+    check("clicking it goes there", (await page.evaluate(() => __app.map.stop?.id ?? "")).includes("melos"));
+    await page.click("[data-a=card]");
+    await rest(page, 900);
+    check("its full card opens beside the map", (await page.textContent("#panel h2")).includes("Melos") && await page.evaluate(() => document.querySelector(".mv-stage").getBoundingClientRect().right <= document.querySelector("#panel").getBoundingClientRect().left + 1));
+    await page.evaluate(() => { location.hash = "#map/alcibiades"; });
+    await rest(page, 2600);
+    const led = await page.evaluate(() => { const s = document.querySelector(".mv-stage").getBoundingClientRect(); return [...document.querySelectorAll(".mv-mark.now .disc")].map((d) => { const r = d.getBoundingClientRect(); return r.left >= s.left && r.right <= s.right && r.top >= s.top && r.bottom <= s.bottom; }); });
+    check("a general’s battles are picked out, all in view", led.length > 1 && led.every(Boolean), `${led.length} for Alcibiades`);
+    await shot(page, "25-map-alcibiades");
+    const city = places.find((p) => p.node === "sparta");
+    await page.evaluate(() => { location.hash = "#map/sparta"; });
+    await rest(page, 1800);
+    check("a city opens on the map with its card", city && (await page.textContent("#panel h2")) === "Sparta" && (await page.textContent(".mv-info h3")) === "Sparta");
+    await page.keyboard.press("Escape");
+    await rest(page, 1700);
+    check("Escape returns to the whole war", (await page.evaluate(() => __app.map.at === -1 && location.hash)) === "#map");
+    await page.click(".mv-key summary");
+    await page.uncheck("[data-l=forces]"); await page.uncheck("[data-l=moves]");
+    await page.evaluate(() => __app.map.show(20));
+    await rest(page, 1800);
+    check("layers can be switched off", await page.evaluate(() => ![...document.querySelectorAll(".mv-card, .mv-line")].some((e) => e.style.display !== "none")));
+    await page.evaluate(() => { location.hash = "#map/%E0%A4%A"; });
+    await rest(page, 300);
+    check("a mangled link falls back to the whole war", await page.evaluate(() => __app.map.at === -1));
+    await page.close();
+
+    const still = await open("#map", { reducedMotion: "reduce" });
+    await rest(still, 900);
+    const w = await walk(still);
+    check("at every moment the marker, its numbers and movements are in the clear", w.n === new Set([...events.map((e) => e.id), ...routes.filter((r) => !r.event).map((r) => r.id)]).size && !w.bad.length, w.bad.slice(0, 3).join("; ") || `${w.n} moments`);
+    await still.close();
+    const dark = await open("#map/sicilian-expedition", { colorScheme: "dark", deviceScaleFactor: 2 });
+    await rest(dark, 4500);
+    await shot(dark, "26-dark-map-sicily");
+    await dark.close();
+  },
+
+  async mapPhone() {
+    const page = await open("#map", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+    await rest(page, 1200);
+    await shot(page, "27-mobile-map");
+    const w = await walk(page);
+    check("phone: every moment is in the clear below its panel", !w.bad.length, w.bad.slice(0, 3).join("; ") || `${w.n} moments`);
+    await page.evaluate(() => { location.hash = "#map/sicilian-expedition"; });
+    await rest(page, 800);
+    await shot(page, "28-mobile-map-sicily");
+    await page.tap(".mi-more");
+    check("phone: More unfolds the text, nothing scrolls sideways", await page.evaluate(() => document.querySelector(".mi-body p").offsetHeight > 0 && document.documentElement.scrollWidth <= innerWidth && document.querySelector(".mv-info").scrollWidth <= document.querySelector(".mv-info").clientWidth));
+    await page.close();
+  },
+
   async access() {
     const page = await open("", { intro: true });
     await rest(page, 1200);
@@ -286,6 +452,12 @@ const groups = {
     await slow.close();
     const dead = await browser.newPage();
     await dead.route(/api\/graph|graph\.json/, (r) => r.abort());
+    const bare = await open("#map/battle-of-pylos");
+    await bare.route("**/map/*", (r) => r.abort());
+    await bare.reload(); await bare.waitForFunction(() => document.body.classList.contains("ready"));
+    await rest(bare, 2500);
+    check("without its coastline the map still shows the battle", (await bare.textContent(".mv-info h3")).includes("Pylos") && await bare.isVisible(".mv-mark.now"));
+    await bare.close();
     if (REMOTE) await dead.route((u) => !/api\/graph|graph\.json/.test(u.href), relay);
     await dead.goto(BASE, { waitUntil: "domcontentloaded" });
     await dead.waitForSelector("#loading button", { timeout: 8000 }).catch(() => {});
@@ -344,9 +516,11 @@ const groups = {
   },
 };
 const only = process.argv.slice(2);
-await Promise.all(Object.entries(groups).filter(([k]) => !only.length || only.includes(k)).map(async ([k, run]) => {
-  try { await run(); } catch (e) { check(`${k}: ran to the end`, false, e.message.split("\n")[0]); }
-}));
+// The walks over the map keep the machine busy, and a double tap is a matter of milliseconds: map checks go second.
+for (const batch of [(k) => !k.startsWith("map"), (k) => k.startsWith("map")])
+  await Promise.all(Object.entries(groups).filter(([k]) => batch(k) && (!only.length || only.includes(k))).map(async ([k, run]) => {
+    try { await run(); } catch (e) { check(`${k}: ran to the end`, false, e.message.split("\n")[0]); }
+  }));
 check("no script errors anywhere", !errors.length, errors.slice(0, 3).join(" | "));
 await browser.close();
 

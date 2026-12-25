@@ -233,14 +233,14 @@ export class GraphView {
       const tap = !this.dragging && this.downAt && Math.hypot(x - this.downAt.x, y - this.downAt.y) < 6;
       const n = this.downAt?.n ?? null;
       drop();
-      if (tap) this.tap(n, x, y);
+      if (tap) this.tap(n, x, y, ev.timeStamp);
     });
   }
 
   /** One tap focuses, two expand. The first waits for a possible second: acting on it at once
    *  would reset the view being expanded and fly the node out from under the pointer. */
-  private tap(n: GNode | null, x: number, y: number) {
-    const now = performance.now(), last = this.lastTap;
+  private tap(n: GNode | null, x: number, y: number, now: number) {
+    const last = this.lastTap;
     this.lastTap = null;
     if (last && now - last.t < TAP_MS && Math.hypot(x - last.x, y - last.y) < 24) {
       clearTimeout(last.timer);
@@ -458,7 +458,8 @@ export class GraphView {
     ctx.font = `500 ${10 / k}px Inter, system-ui, sans-serif`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
-    const [lx] = t.invert([16, 0]);
+    const narrow = this.w < 760;
+    const [lx] = t.invert([!narrow && document.body.dataset.view === "path" ? 416 : 16, 0]); // clear of the six-degrees panel
     const [rx] = t.invert([this.w, 0]);
     let lastLabelY = -Infinity;
     for (const y of [-435, -431, -425, -421, -415, -413, -411, -404, -400]) {
@@ -475,7 +476,7 @@ export class GraphView {
       ctx.setLineDash([]);
       ctx.globalAlpha = major ? 0.85 : 0.55;
       ctx.fillStyle = pal.muted;
-      if (showLabel) ctx.fillText(`${-y} BC${major ? (y === this.model.war.start ? " · war begins" : " · Athens surrenders") : ""}`, lx, yy - 3 / k);
+      if (showLabel) ctx.fillText(`${-y} BC${major && !narrow ? (y === this.model.war.start ? " · war begins" : " · Athens surrenders") : ""}`, lx, yy - 3 / k);
     }
 
     // pole captions

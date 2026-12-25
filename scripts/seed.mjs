@@ -18,6 +18,7 @@ const client = new pg.Client({ connectionString: url });
 
 const g = JSON.parse(fs.readFileSync("data/graph.raw.json", "utf8"));
 const art = fs.existsSync("data/artwork.json") ? JSON.parse(fs.readFileSync("data/artwork.json", "utf8")) : [];
+const map = JSON.parse(fs.readFileSync("data/map.raw.json", "utf8"));
 const ids = new Set(g.nodes.map((n) => n.id));
 
 /** INSERT ... VALUES in batches with positional parameters. */
@@ -33,7 +34,7 @@ async function insert(table, cols, rows, suffix = "") {
 try {
   await client.connect();
   await client.query("BEGIN");
-  await client.query("DROP TABLE IF EXISTS edges, images, artwork, meta, nodes CASCADE");
+  await client.query("DROP TABLE IF EXISTS routes, map_events, places, edges, images, artwork, meta, nodes CASCADE");
   await client.query(fs.readFileSync("db/schema.sql", "utf8"));
   await insert("nodes",
     ["id", "type", "title", "label", "short_desc", "bio", "lead", "story", "story_section", "dyk", "side", "side_src",
@@ -54,11 +55,18 @@ try {
     ["source", "target", "type", "side", "flags", "weight", "evidence", "evidence_url", "section"],
     g.edges.filter((e) => ids.has(e.source) && ids.has(e.target)).map((e) => [e.source, e.target, e.type, e.side ?? null,
       e.flags?.length ? e.flags : null, e.weight ?? 1, e.evidence ?? null, e.evidence_url ?? null, e.section ?? null]));
+  const json = JSON.stringify;
+  await insert("places", ["id", "name", "lon", "lat", "node_id", "title", "wiki_url", "wiki_revid"],
+    map.places.map((p) => [p.id, p.name, ...p.at, p.node ?? null, p.title, p.url, p.revid]));
+  await insert("map_events", ["event_id", "ord", "kind", "lon", "lat", "placed", "won", "sides"],
+    map.events.map((e, i) => [e.id, i, e.kind, ...e.at, e.placed ?? null, e.won ?? null, e.sides ? json(e.sides) : null]));
+  await insert("routes", ["id", "ord", "event_id", "node_id", "after_id", "year", "side", "travel", "who", "path", "stops", "quotes"],
+    map.routes.map((r, i) => [r.id, i, r.event, r.node, r.after, r.year, r.side, r.by, r.who, json(r.path), json(r.stops), json(r.quotes)]));
   await client.query("INSERT INTO meta (key, value) VALUES ('war', $1), ('built', $2)",
     [JSON.stringify(g.war), JSON.stringify({ at: new Date().toISOString(), source: "Wikipedia / Wikimedia Commons" })]);
   await client.query("COMMIT");
-  const { rows } = await client.query("SELECT (SELECT count(*) FROM nodes) n, (SELECT count(*) FROM edges) e, (SELECT count(*) FROM images) i, (SELECT count(*) FROM artwork) a");
-  console.log(`seed: loaded ${rows[0].n} nodes, ${rows[0].e} edges, ${rows[0].i} images, ${rows[0].a} artworks into Postgres`);
+  const { rows } = await client.query("SELECT (SELECT count(*) FROM nodes) n, (SELECT count(*) FROM edges) e, (SELECT count(*) FROM images) i, (SELECT count(*) FROM artwork) a, (SELECT count(*) FROM places) p, (SELECT count(*) FROM map_events) m, (SELECT count(*) FROM routes) r");
+  console.log(`seed: loaded ${rows[0].n} nodes, ${rows[0].e} edges, ${rows[0].i} images, ${rows[0].a} artworks, ${rows[0].p} places, ${rows[0].m} events on the map, ${rows[0].r} movements into Postgres`);
 } catch (err) {
   await client.query("ROLLBACK").catch(() => {});
   console.error("seed failed:", redact(err));

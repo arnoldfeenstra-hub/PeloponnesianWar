@@ -1,11 +1,11 @@
 {
  "base": "http://localhost:4173",
- "at": "2026-12-25T19:19:22.054Z",
+ "at": "2026-12-25T22:39:11.770Z",
  "results": [
   {
    "name": "the whole dataset loads",
    "ok": true,
-   "detail": "223 nodes from the snapshot, ready in 684 ms"
+   "detail": "223 nodes from the snapshot, ready in 693 ms"
   },
   {
    "name": "zooming and moving nodes are smooth",
@@ -14,6 +14,11 @@
   },
   {
    "name": "tracing a route is smooth",
+   "ok": true,
+   "detail": "51 fps"
+  },
+  {
+   "name": "flying over the map is smooth",
    "ok": true,
    "detail": "51 fps"
   },
@@ -28,9 +33,9 @@
    "detail": ""
   },
   {
-   "name": "a shared link opens with every connection in view",
+   "name": "shortest route pericles to lysander",
    "ok": true,
-   "detail": "none cut off"
+   "detail": "2: pericles → alcibiades → lysander"
   },
   {
    "name": "the chart fits beside the card",
@@ -43,14 +48,19 @@
    "detail": "429, 425, 424, 423, 422"
   },
   {
-   "name": "shortest route pericles to lysander",
-   "ok": true,
-   "detail": "2: pericles → alcibiades → lysander"
-  },
-  {
    "name": "shortest route hermippus to thorax-of-lacedaemonia",
    "ok": true,
    "detail": "4: hermippus → aristophanes → alcibiades → lysander → thorax-of-lacedaemonia"
+  },
+  {
+   "name": "a shared link opens with every connection in view",
+   "ok": true,
+   "detail": "none cut off"
+  },
+  {
+   "name": "Escape dismisses the introduction",
+   "ok": true,
+   "detail": ""
   },
   {
    "name": "dragging the axis sets the year and counts only known lives",
@@ -68,19 +78,9 @@
    "detail": ""
   },
   {
-   "name": "Escape dismisses the introduction",
-   "ok": true,
-   "detail": ""
-  },
-  {
    "name": "shortest route menon-ii-of-pharsalus to chrysis-priestess",
    "ok": true,
    "detail": "4: menon-ii-of-pharsalus → plato → xenophon → thucydides → chrysis-priestess"
-  },
-  {
-   "name": "phone: the whole web fits, nothing scrolls sideways",
-   "ok": true,
-   "detail": ""
   },
   {
    "name": "a closed card is out of reach of the keyboard",
@@ -89,6 +89,31 @@
   },
   {
    "name": "About opens as a dialog that holds the focus",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: the whole web fits, nothing scrolls sideways",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Escape closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a fruitless search says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Play advances, and stops when you leave",
+   "ok": true,
+   "detail": "3 years in 1.5 s"
+  },
+  {
+   "name": "the route is clear of the panel",
    "ok": true,
    "detail": ""
   },
@@ -103,47 +128,17 @@
    "detail": "median 0.4 years off, at most 2.2"
   },
   {
-   "name": "Play advances, and stops when you leave",
-   "ok": true,
-   "detail": "3 years in 1.5 s"
-  },
-  {
-   "name": "Escape closes it",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "name": "the route is clear of the panel",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "name": "a fruitless search says so",
-   "ok": true,
-   "detail": ""
-  },
-  {
    "name": "clicking empty ground keeps the route",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "name": "phone: a tap opens the card above the visible web",
    "ok": true,
    "detail": ""
   },
   {
    "name": "if it hangs, the snapshot takes over",
    "ok": true,
-   "detail": "4847 ms"
+   "detail": "4850 ms"
   },
   {
-   "name": "if both are gone, it says so and offers a retry",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "name": "search flies to a node and opens its card",
+   "name": "phone: a tap opens the card above the visible web",
    "ok": true,
    "detail": ""
   },
@@ -153,14 +148,19 @@
    "detail": "0 redraws"
   },
   {
-   "name": "hovering shows a card",
+   "name": "phone: a double tap expands",
+   "ok": true,
+   "detail": "70 to 82"
+  },
+  {
+   "name": "search flies to a node and opens its card",
    "ok": true,
    "detail": ""
   },
   {
-   "name": "phone: a double tap expands",
+   "name": "hovering shows a card",
    "ok": true,
-   "detail": "70 to 82"
+   "detail": ""
   },
   {
    "name": "phone: the timeline’s toolbar is compact and no name is cut off",
@@ -171,6 +171,16 @@
    "name": "double-click adds a node’s connections to the view",
    "ok": true,
    "detail": "24 + Cleon’s = 44, shown 44"
+  },
+  {
+   "name": "without its coastline the map still shows the battle",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "if both are gone, it says so and offers a retry",
+   "ok": true,
+   "detail": ""
   },
   {
    "name": "“as of 430 BC” hides what came later",
@@ -198,19 +208,124 @@
    "detail": ""
   },
   {
-   "name": "Wander only follows documented links",
-   "ok": true,
-   "detail": "battle-of-aegospotami → battle-of-arginusae → cyrus-the-younger → alcibiades → tissaphernes → agesilaus-ii"
-  },
-  {
    "name": "Surprise me finds a pair",
    "ok": true,
-   "detail": "Athenaeus of Sparta to Salynthius"
+   "detail": "Hermocrates to Lysicles (general, died 428 BC)"
+  },
+  {
+   "name": "Wander only follows documented links",
+   "ok": true,
+   "detail": "battle-of-aegospotami → cyrus-the-younger → xenophon → tissaphernes → thrasybulus → alcibiades"
   },
   {
    "name": "city-states go by their ancient name",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "every event on the map stands at its coordinates",
+   "ok": true,
+   "detail": "38 markers; none out of place"
+  },
+  {
+   "name": "the count of victories adds up",
+   "ok": true,
+   "detail": "13 / 11 / 4"
+  },
+  {
+   "name": "panels give the infobox’s numbers, losses and victor, and every quote",
+   "ok": true,
+   "detail": "38 events"
+  },
+  {
+   "name": "phone: every moment is in the clear below its panel",
+   "ok": true,
+   "detail": "43 moments"
+  },
+  {
+   "name": "a shared link opens a battle with its fleets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a quote links to the revision it comes from",
+   "ok": true,
+   "detail": "https://en.wikipedia.org/wiki/Battle_of_Mytilene_(406_BC)?oldid=1370450982"
+  },
+  {
+   "name": "phone: More unfolds the text, nothing scrolls sideways",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Next goes to the next battle, and the address follows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "arrow keys step through the war",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dragging along the years scrubs the war",
+   "ok": true,
+   "detail": "Samian War, 440 BC"
+  },
+  {
+   "name": "Play advances, and stops when you take over",
+   "ok": true,
+   "detail": "3 steps in 5.8 s"
+  },
+  {
+   "name": "and when you leave",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hovering a marker shows its card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clicking it goes there",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "its full card opens beside the map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a general’s battles are picked out, all in view",
+   "ok": true,
+   "detail": "3 for Alcibiades"
+  },
+  {
+   "name": "a city opens on the map with its card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Escape returns to the whole war",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "layers can be switched off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a mangled link falls back to the whole war",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "at every moment the marker, its numbers and movements are in the clear",
+   "ok": true,
+   "detail": "43 moments"
   },
   {
    "name": "no script errors anywhere",

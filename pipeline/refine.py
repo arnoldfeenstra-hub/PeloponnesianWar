@@ -43,7 +43,20 @@ def tidy(s):
     s = re.sub(r" ?\(\)", "", s)
     s = re.sub(r"([a-z]):(?=[A-Z][a-z]+ [a-z])", r"\1: ", s)
     s = re.sub(r" +([,.;:])", r"\1", s).strip()
+    s = re.sub(r"(?<=[a-z])\((?=(?:modern|present)-day)", " (", s)  # a line break stood here
+    s = re.sub(r"\)(?=[a-z]{2})", ") ", s)
     return s
+
+
+def excerpt(s):
+    """A story is one paragraph out of a section: mark a start that leans on the one before,
+    and drop a last sentence that only introduces a quotation."""
+    if not s:
+        return s
+    if s.endswith(":"):
+        s = " ".join(build.sentences(s)[:-1])
+    opening = " ".join(s.split()[:9])
+    return "\u2026 " + s if re.search(r"\b[Tt]h(is|ese)\b", opening) and not s.startswith("\u2026") else s
 
 
 def drop_pronunciation(bio):
@@ -159,7 +172,7 @@ def apply(g, wikitext, names, war_text=None):
                 n["label"] = max(flat, key=lambda k: (flat[k], k in n["title"], -len(k)))
             n["story_section"], n["story"] = polity_story(wikitext[n["id"]]) or (None, None)
         n["bio"] = drop_pronunciation(n.get("bio") or "")
-        n["story"], n["lead"] = tidy(n.get("story")), tidy(n.get("lead"))
+        n["story"], n["lead"] = excerpt(tidy(n.get("story"))), tidy(n.get("lead"))
 
     # A state listed among both sides of one battle has no side of its own.
     split = collections.Counter()

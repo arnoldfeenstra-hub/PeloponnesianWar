@@ -1,0 +1,6160 @@
+{
+ "places": [
+  {
+   "id": "epidamnus",
+   "name": "Epidamnus",
+   "at": [
+    19.5,
+    41.26667
+   ],
+   "title": "Epidamnos",
+   "url": "https://en.wikipedia.org/wiki/Epidamnos",
+   "revid": 1391551011
+  },
+  {
+   "id": "sybota",
+   "name": "Sybota",
+   "at": [
+    20.25,
+    39.4
+   ],
+   "title": "Syvota",
+   "url": "https://en.wikipedia.org/wiki/Syvota",
+   "revid": 1375877937
+  },
+  {
+   "id": "abydos",
+   "name": "Abydos",
+   "at": [
+    26.405,
+    40.19528
+   ],
+   "title": "Abydos (Hellespont)",
+   "url": "https://en.wikipedia.org/wiki/Abydos_(Hellespont)",
+   "revid": 1391547969
+  },
+  {
+   "id": "eretria",
+   "name": "Eretria",
+   "at": [
+    23.79056,
+    38.39806
+   ],
+   "title": "Eretria",
+   "url": "https://en.wikipedia.org/wiki/Eretria",
+   "revid": 1392755747
+  },
+  {
+   "id": "hysiae",
+   "name": "Hysiae",
+   "at": [
+    22.58588,
+    37.51984
+   ],
+   "title": "Hysiae (Argolis)",
+   "url": "https://en.wikipedia.org/wiki/Hysiae_(Argolis)",
+   "revid": 1345063175
+  },
+  {
+   "id": "orneae",
+   "name": "Orneae",
+   "at": [
+    22.55729,
+    37.71397
+   ],
+   "title": "Orneae",
+   "url": "https://en.wikipedia.org/wiki/Orneae",
+   "revid": 1345051599
+  },
+  {
+   "id": "syme",
+   "name": "Syme",
+   "at": [
+    27.83333,
+    36.58333
+   ],
+   "title": "Symi",
+   "url": "https://en.wikipedia.org/wiki/Symi",
+   "revid": 1382831511
+  },
+  {
+   "id": "phyle",
+   "name": "Phyle",
+   "at": [
+    23.637,
+    38.14
+   ],
+   "title": "Phyle (Attica)",
+   "url": "https://en.wikipedia.org/wiki/Phyle_(Attica)",
+   "revid": 1345053437
+  },
+  {
+   "id": "gela",
+   "name": "Gela",
+   "at": [
+    14.25,
+    37.06667
+   ],
+   "title": "Gela",
+   "url": "https://en.wikipedia.org/wiki/Gela",
+   "revid": 1375134307
+  },
+  {
+   "id": "elis",
+   "name": "Elis",
+   "at": [
+    21.37493,
+    37.89131
+   ],
+   "title": "Elis (city)",
+   "url": "https://en.wikipedia.org/wiki/Elis_(city)",
+   "revid": 1391611634
+  },
+  {
+   "id": "aegitium",
+   "name": "Aegitium",
+   "at": [
+    22.16977,
+    38.49068
+   ],
+   "title": "Aegitium",
+   "url": "https://en.wikipedia.org/wiki/Aegitium",
+   "revid": 1359357458
+  },
+  {
+   "id": "heraclea-lyncestis",
+   "name": "Lyncestis",
+   "at": [
+    21.3425,
+    41.01083
+   ],
+   "title": "Heraclea Lyncestis",
+   "url": "https://en.wikipedia.org/wiki/Heraclea_Lyncestis",
+   "revid": 1391552296
+  },
+  {
+   "id": "piraeus",
+   "name": "Piraeus",
+   "at": [
+    23.64694,
+    37.943
+   ],
+   "title": "Piraeus",
+   "url": "https://en.wikipedia.org/wiki/Piraeus",
+   "revid": 1377430560
+  },
+  {
+   "id": "leucas",
+   "name": "Leucas",
+   "at": [
+    20.65,
+    38.71667
+   ],
+   "title": "Lefkada",
+   "url": "https://en.wikipedia.org/wiki/Lefkada",
+   "revid": 1375811249
+  },
+  {
+   "id": "stratus",
+   "name": "Stratus",
+   "at": [
+    21.31667,
+    38.66667
+   ],
+   "title": "Stratos, Greece",
+   "url": "https://en.wikipedia.org/wiki/Stratos,_Greece",
+   "revid": 1382033863
+  },
+  {
+   "id": "zacynthus",
+   "name": "Zacynthus",
+   "at": [
+    20.75,
+    37.8
+   ],
+   "title": "Zakynthos",
+   "url": "https://en.wikipedia.org/wiki/Zakynthos",
+   "revid": 1378338167
+  },
+  {
+   "id": "cydonia",
+   "name": "Cydonia",
+   "at": [
+    24.01667,
+    35.51667
+   ],
+   "title": "Kydonia",
+   "url": "https://en.wikipedia.org/wiki/Kydonia",
+   "revid": 1391557788
+  },
+  {
+   "id": "embatum",
+   "name": "Embatum",
+   "at": [
+    26.37644,
+    38.25376
+   ],
+   "title": "Embatum",
+   "url": "https://en.wikipedia.org/wiki/Embatum",
+   "revid": 1345046340
+  },
+  {
+   "id": "larissa",
+   "name": "Thessaly",
+   "at": [
+    22.2,
+    39.6
+   ],
+   "title": "Thessaly",
+   "url": "https://en.wikipedia.org/wiki/Thessaly",
+   "revid": 1391632211
+  },
+  {
+   "id": "acanthus",
+   "name": "Acanthus",
+   "at": [
+    23.88611,
+    40.39083
+   ],
+   "title": "Akanthos (Greece)",
+   "url": "https://en.wikipedia.org/wiki/Akanthos_(Greece)",
+   "revid": 1391561842
+  },
+  {
+   "id": "torone",
+   "name": "Torone",
+   "at": [
+    23.9,
+    39.98333
+   ],
+   "title": "Toroni",
+   "url": "https://en.wikipedia.org/wiki/Toroni",
+   "revid": 1392385207
+  },
+  {
+   "id": "eion",
+   "name": "Eion",
+   "at": [
+    23.89065,
+    40.78875
+   ],
+   "title": "Eion",
+   "url": "https://en.wikipedia.org/wiki/Eion",
+   "revid": 1354155696
+  },
+  {
+   "id": "catania",
+   "name": "Catania",
+   "at": [
+    15.09028,
+    37.5
+   ],
+   "title": "Catania",
+   "url": "https://en.wikipedia.org/wiki/Catania",
+   "revid": 1393223888
+  },
+  {
+   "id": "himera",
+   "name": "Himera",
+   "at": [
+    13.82399,
+    37.974
+   ],
+   "title": "Himera",
+   "url": "https://en.wikipedia.org/wiki/Himera",
+   "revid": 1391551132
+  },
+  {
+   "id": "decelea",
+   "name": "Decelea",
+   "at": [
+    23.7786,
+    38.11
+   ],
+   "title": "Decelea",
+   "url": "https://en.wikipedia.org/wiki/Decelea",
+   "revid": 1365901818
+  },
+  {
+   "id": "miletus",
+   "name": "Miletus",
+   "at": [
+    27.27833,
+    37.53028
+   ],
+   "title": "Miletus",
+   "url": "https://en.wikipedia.org/wiki/Miletus",
+   "revid": 1391548425
+  },
+  {
+   "id": "chios",
+   "name": "Chios",
+   "at": [
+    26.065,
+    38.3775
+   ],
+   "title": "Chios",
+   "url": "https://en.wikipedia.org/wiki/Chios",
+   "revid": 1375796371
+  },
+  {
+   "id": "elaeus",
+   "name": "Elaeus",
+   "at": [
+    26.23056,
+    40.05972
+   ],
+   "title": "Elaeus",
+   "url": "https://en.wikipedia.org/wiki/Elaeus",
+   "revid": 1391557818
+  },
+  {
+   "id": "rhodes",
+   "name": "Rhodes",
+   "at": [
+    28.21667,
+    36.43333
+   ],
+   "title": "Rhodes (city)",
+   "url": "https://en.wikipedia.org/wiki/Rhodes_(city)",
+   "revid": 1388670205
+  },
+  {
+   "id": "cos",
+   "name": "Cos",
+   "at": [
+    27.23333,
+    36.85
+   ],
+   "title": "Kos",
+   "url": "https://en.wikipedia.org/wiki/Kos",
+   "revid": 1375842151
+  },
+  {
+   "id": "cnidus",
+   "name": "Cnidus",
+   "at": [
+    27.375,
+    36.68583
+   ],
+   "title": "Knidos",
+   "url": "https://en.wikipedia.org/wiki/Knidos",
+   "revid": 1392375130
+  },
+  {
+   "id": "sestos",
+   "name": "Sestos",
+   "at": [
+    26.4225,
+    40.23278
+   ],
+   "title": "Sestos",
+   "url": "https://en.wikipedia.org/wiki/Sestos",
+   "revid": 1391549320
+  },
+  {
+   "id": "cardia",
+   "name": "Cardia",
+   "at": [
+    26.74083,
+    40.54722
+   ],
+   "title": "Cardia (Thrace)",
+   "url": "https://en.wikipedia.org/wiki/Cardia_(Thrace)",
+   "revid": 1393247169
+  },
+  {
+   "id": "proconnesus",
+   "name": "Proconnesus",
+   "at": [
+    27.63,
+    40.62
+   ],
+   "title": "Marmara Island",
+   "url": "https://en.wikipedia.org/wiki/Marmara_Island",
+   "revid": 1385998919
+  },
+  {
+   "id": "ephesus",
+   "name": "Ephesus",
+   "at": [
+    27.34194,
+    37.94111
+   ],
+   "title": "Ephesus",
+   "url": "https://en.wikipedia.org/wiki/Ephesus",
+   "revid": 1392634929
+  },
+  {
+   "id": "phocaea",
+   "name": "Phocaea",
+   "at": [
+    26.75806,
+    38.6675
+   ],
+   "title": "Phocaea",
+   "url": "https://en.wikipedia.org/wiki/Phocaea",
+   "revid": 1391551077
+  },
+  {
+   "id": "hekatonnesi",
+   "name": "Hekatonnesi",
+   "at": [
+    26.62167,
+    39.3475
+   ],
+   "title": "Ayvalık Islands Nature Park",
+   "url": "https://en.wikipedia.org/wiki/Ayval%C4%B1k_Islands_Nature_Park",
+   "revid": 1390551988
+  },
+  {
+   "id": "lampsacus",
+   "name": "Lampsacus",
+   "at": [
+    26.69917,
+    40.34667
+   ],
+   "title": "Lampsacus",
+   "url": "https://en.wikipedia.org/wiki/Lampsacus",
+   "revid": 1391551993
+  },
+  {
+   "id": "classical-athens",
+   "name": "Athens",
+   "at": [
+    23.72,
+    37.97
+   ],
+   "node": "classical-athens",
+   "title": "Classical Athens",
+   "url": "https://en.wikipedia.org/wiki/Classical_Athens",
+   "revid": 1375515303
+  },
+  {
+   "id": "nafpaktos",
+   "name": "Naupactus",
+   "at": [
+    21.83056,
+    38.39389
+   ],
+   "node": "nafpaktos",
+   "title": "Nafpaktos",
+   "url": "https://en.wikipedia.org/wiki/Nafpaktos",
+   "revid": 1375867271
+  },
+  {
+   "id": "corfu",
+   "name": "Corcyra",
+   "at": [
+    19.87,
+    39.6
+   ],
+   "node": "corfu",
+   "title": "Corfu",
+   "url": "https://en.wikipedia.org/wiki/Corfu",
+   "revid": 1376195320
+  },
+  {
+   "id": "ancient-corinth",
+   "name": "Corinth",
+   "at": [
+    22.88019,
+    37.90535
+   ],
+   "node": "ancient-corinth",
+   "title": "Ancient Corinth",
+   "url": "https://en.wikipedia.org/wiki/Ancient_Corinth",
+   "revid": 1373032807
+  },
+  {
+   "id": "megara",
+   "name": "Megara",
+   "at": [
+    23.34444,
+    37.99639
+   ],
+   "node": "megara",
+   "title": "Megara",
+   "url": "https://en.wikipedia.org/wiki/Megara",
+   "revid": 1375865324
+  },
+  {
+   "id": "ambracia",
+   "name": "Ambracia",
+   "at": [
+    20.987,
+    39.158
+   ],
+   "node": "ambracia",
+   "title": "Ambracia",
+   "url": "https://en.wikipedia.org/wiki/Ambracia",
+   "revid": 1365045979
+  },
+  {
+   "id": "thebes-greece",
+   "name": "Thebes",
+   "at": [
+    23.31778,
+    38.32083
+   ],
+   "node": "thebes-greece",
+   "title": "Thebes, Greece",
+   "url": "https://en.wikipedia.org/wiki/Thebes,_Greece",
+   "revid": 1375878156
+  },
+  {
+   "id": "sparta",
+   "name": "Sparta",
+   "at": [
+    22.42361,
+    37.08194
+   ],
+   "node": "sparta",
+   "title": "Sparta",
+   "url": "https://en.wikipedia.org/wiki/Sparta",
+   "revid": 1376571341
+  },
+  {
+   "id": "boeotia",
+   "name": "Boeotia",
+   "at": [
+    22.88,
+    38.44
+   ],
+   "node": "boeotia",
+   "title": "Boeotia",
+   "url": "https://en.wikipedia.org/wiki/Boeotia",
+   "revid": 1375796003
+  },
+  {
+   "id": "amfilochia",
+   "name": "Amphilochia",
+   "at": [
+    21.16667,
+    38.85
+   ],
+   "node": "amfilochia",
+   "title": "Amfilochia",
+   "url": "https://en.wikipedia.org/wiki/Amfilochia",
+   "revid": 1375778693
+  },
+  {
+   "id": "tegea",
+   "name": "Tegea",
+   "at": [
+    22.4205,
+    37.45533
+   ],
+   "node": "tegea",
+   "title": "Tegea",
+   "url": "https://en.wikipedia.org/wiki/Tegea",
+   "revid": 1375878019
+  },
+  {
+   "id": "argos-peloponnese",
+   "name": "Argos",
+   "at": [
+    22.71667,
+    37.61667
+   ],
+   "node": "argos-peloponnese",
+   "title": "Argos, Peloponnese",
+   "url": "https://en.wikipedia.org/wiki/Argos,_Peloponnese",
+   "revid": 1375780415
+  },
+  {
+   "id": "mantinea",
+   "name": "Mantinea",
+   "at": [
+    22.39287,
+    37.61764
+   ],
+   "node": "mantinea",
+   "title": "Mantinea",
+   "url": "https://en.wikipedia.org/wiki/Mantinea",
+   "revid": 1375864602
+  },
+  {
+   "id": "potidaea",
+   "name": "Potidaea",
+   "at": [
+    23.3278,
+    40.1937
+   ],
+   "node": "potidaea",
+   "title": "Potidaea",
+   "url": "https://en.wikipedia.org/wiki/Potidaea",
+   "revid": 1370434059
+  },
+  {
+   "id": "tanagra",
+   "name": "Tanagra",
+   "at": [
+    23.53798,
+    38.32781
+   ],
+   "node": "tanagra",
+   "title": "Tanagra",
+   "url": "https://en.wikipedia.org/wiki/Tanagra",
+   "revid": 1375877985
+  },
+  {
+   "id": "mithymna",
+   "name": "Methymna",
+   "at": [
+    26.16667,
+    39.36667
+   ],
+   "node": "mithymna",
+   "title": "Mithymna",
+   "url": "https://en.wikipedia.org/wiki/Mithymna",
+   "revid": 1375866572
+  },
+  {
+   "id": "mytilene",
+   "name": "Mytilene",
+   "at": [
+    26.55472,
+    39.10361
+   ],
+   "node": "mytilene",
+   "title": "Mytilene",
+   "url": "https://en.wikipedia.org/wiki/Mytilene",
+   "revid": 1375867243
+  },
+  {
+   "id": "samos",
+   "name": "Samos",
+   "at": [
+    26.83333,
+    37.75
+   ],
+   "node": "samos",
+   "title": "Samos",
+   "url": "https://en.wikipedia.org/wiki/Samos",
+   "revid": 1375875263
+  },
+  {
+   "id": "syracuse-sicily",
+   "name": "Syracuse",
+   "at": [
+    15.2875,
+    37.06917
+   ],
+   "node": "syracuse-sicily",
+   "title": "Syracuse, Sicily",
+   "url": "https://en.wikipedia.org/wiki/Syracuse,_Sicily",
+   "revid": 1375845319
+  },
+  {
+   "id": "plataea",
+   "name": "Plataea",
+   "at": [
+    23.27385,
+    38.21999
+   ],
+   "node": "plataea",
+   "title": "Plataea",
+   "url": "https://en.wikipedia.org/wiki/Plataea",
+   "revid": 1366715504
+  }
+ ],
+ "events": [
+  {
+   "id": "samian-war",
+   "kind": "land",
+   "at": [
+    26.83333,
+    37.75
+   ],
+   "order": null,
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [],
+     "losses": []
+    },
+    {
+     "names": [
+      "Samos"
+     ],
+     "side": null,
+     "strength": [],
+     "losses": []
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "affair-of-epidamnus",
+   "kind": "land",
+   "at": [
+    19.5,
+    41.26667
+   ],
+   "order": null,
+   "placed": "epidamnus",
+   "sides": [
+    {
+     "names": [
+      "Epidamnian Oligarchs",
+      "Taulantii",
+      "Corcyra (joined 435 BCE)",
+      "Athens, with the material support of the Delian League (joined 433 BCE)"
+     ],
+     "side": "athens",
+     "strength": [],
+     "losses": []
+    },
+    {
+     "names": [
+      "Epidamnian Democrats",
+      "Corinth (joined 435 BCE)",
+      "Supported with ships by",
+      "most of the Peloponnesian League, namely",
+      "Megara",
+      "Pale (only in 435 BCE)",
+      "Epidaurus (only in 435 BCE)",
+      "Hermione (only in 435 BCE)",
+      "Troezen (only in 435 BCE)",
+      "Leucas",
+      "Ambracia",
+      "Thebes (only monetarily)",
+      "Phlius (only monetarily)",
+      "Elis",
+      "Anactorium (only in 433 BCE)"
+     ],
+     "side": "sparta",
+     "strength": [],
+     "losses": []
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-sybota",
+   "kind": "sea",
+   "at": [
+    20.25,
+    39.4
+   ],
+   "order": 0,
+   "placed": "sybota",
+   "sides": [
+    {
+     "names": [
+      "Korkyra",
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "110 Corcyraean ships"
+      },
+      {
+       "t": "10 Athenian ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "70 ships destroyed"
+      },
+      {
+       "t": "1,000+ captured"
+      },
+      {
+       "t": "many killed"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 120,
+      "hi": 120,
+      "mark": "",
+      "parts": [
+       110,
+       10
+      ]
+     }
+    },
+    {
+     "names": [
+      "Korinth"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "150 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "30 ships destroyed"
+      },
+      {
+       "t": "many killed"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 150,
+      "hi": 150,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 0
+  },
+  {
+   "id": "battle-of-potidaea",
+   "kind": "land",
+   "at": [
+    23.3278,
+    40.1937
+   ],
+   "order": 1,
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "70 ships"
+      },
+      {
+       "t": "3,000 hoplites"
+      },
+      {
+       "t": "400 cavalry"
+      }
+     ],
+     "losses": [
+      {
+       "t": "150 men"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 3400,
+      "hi": 3400,
+      "mark": "",
+      "parts": [
+       3000,
+       400
+      ]
+     }
+    },
+    {
+     "names": [
+      "Corinth",
+      "Potidaea"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "1,600 hoplites"
+      },
+      {
+       "t": "400 light troops"
+      },
+      {
+       "t": "200 cavalry"
+      }
+     ],
+     "losses": [
+      {
+       "t": "300 men"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 2200,
+      "hi": 2200,
+      "mark": "",
+      "parts": [
+       1600,
+       400,
+       200
+      ]
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "plague-of-athens",
+   "kind": "event",
+   "at": [
+    23.72,
+    37.97
+   ],
+   "order": null,
+   "placed": "classical-athens"
+  },
+  {
+   "id": "battle-of-spartolos",
+   "kind": "land",
+   "at": [
+    23.2954,
+    40.2832
+   ],
+   "order": 2,
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "2,000 infantry"
+      },
+      {
+       "t": "200 cavalry"
+      }
+     ],
+     "losses": [
+      {
+       "t": "430 dead"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 2200,
+      "hi": 2200,
+      "mark": "",
+      "parts": [
+       2000,
+       200
+      ]
+     }
+    },
+    {
+     "names": [
+      "Chalcidian League"
+     ],
+     "side": null,
+     "strength": [
+      {
+       "t": "5,000 infantry"
+      },
+      {
+       "t": "400 cavalry"
+      }
+     ],
+     "losses": [
+      {
+       "t": "No more than 315 dead"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 5400,
+      "hi": 5400,
+      "mark": "",
+      "parts": [
+       5000,
+       400
+      ]
+     }
+    }
+   ],
+   "won": 2
+  },
+  {
+   "id": "battle-of-rhium",
+   "kind": "sea",
+   "at": [
+    21.78333,
+    38.3
+   ],
+   "order": 3,
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "20 triremes"
+      }
+     ],
+     "losses": [
+      {
+       "t": "None"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 20,
+      "hi": 20,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Sparta",
+      "Korinth"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "47 triremes, some being used as transports"
+      }
+     ],
+     "losses": [
+      {
+       "t": "12 ships captured, with most of their crews"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 47,
+      "hi": 47,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-naupactus",
+   "kind": "sea",
+   "at": [
+    21.8297,
+    38.3914
+   ],
+   "order": 5,
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "20 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "1 ship captured"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 20,
+      "hi": 20,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Korinth",
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "77 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "At least 1 ship sunk, 6 ships captured"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 77,
+      "hi": 77,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "siege-of-plataea",
+   "kind": "siege",
+   "at": [
+    23.27385,
+    38.21999
+   ],
+   "order": 6,
+   "placed": "plataea",
+   "sides": [
+    {
+     "names": [
+      "Plataea"
+     ],
+     "side": null,
+     "strength": [
+      {
+       "t": "400 infantry"
+      }
+     ],
+     "losses": [
+      {
+       "t": "200 dead"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 400,
+      "hi": 400,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Sparta",
+      "Thebes"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "5,000 infantry"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Unknown"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 5000,
+      "hi": 5000,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 2
+  },
+  {
+   "id": "mytilenean-revolt",
+   "kind": "land",
+   "at": [
+    26.55472,
+    39.10361
+   ],
+   "order": 7,
+   "placed": "mytilene",
+   "sides": [
+    {
+     "names": [
+      "Athens",
+      "Methymna",
+      "Tenedos"
+     ],
+     "side": "athens",
+     "strength": [],
+     "losses": []
+    },
+    {
+     "names": [
+      "Mytilene",
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [],
+     "losses": []
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-tanagra-426-bc",
+   "kind": "land",
+   "at": [
+    23.53798,
+    38.32781
+   ],
+   "order": 8,
+   "placed": "tanagra",
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "2,000 hoplites"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Unknown"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 2000,
+      "hi": 2000,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Tanagra",
+      "Thebes"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "Unknown"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Unknown"
+      }
+     ],
+     "count": null
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "aetolian-campaign",
+   "kind": "land",
+   "at": [
+    22.16977,
+    38.49068
+   ],
+   "order": 9,
+   "placed": "aegitium",
+   "sides": [
+    {
+     "names": [
+      "Athens",
+      "Naupactus",
+      "Cephallonia",
+      "Zacynthus"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "2,500"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Severe; 120 of 300 Athenians, unknown for other allies"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 2500,
+      "hi": 2500,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Aetolian tribal forces"
+     ],
+     "side": null,
+     "strength": [
+      {
+       "t": "3,000"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Relatively few"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 3000,
+      "hi": 3000,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 2
+  },
+  {
+   "id": "battle-of-olpae",
+   "kind": "land",
+   "at": [
+    21.14983,
+    38.95
+   ],
+   "order": 10,
+   "sides": [
+    {
+     "names": [
+      "Athens",
+      "Amphilochia",
+      "Akarnanian League"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "10,000"
+      }
+     ],
+     "losses": [
+      {
+       "t": "About 300"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 10000,
+      "hi": 10000,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Sparta",
+      "Ambrakia"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "5,000"
+      }
+     ],
+     "losses": [
+      {
+       "t": "About 1,000"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 5000,
+      "hi": 5000,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-idomene",
+   "kind": "land",
+   "at": [
+    21.16667,
+    38.85
+   ],
+   "order": 11,
+   "placed": "amfilochia",
+   "sides": [
+    {
+     "names": [
+      "Athens",
+      "Amphilochia",
+      "Acarnanian League"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "7,000"
+      }
+     ],
+     "losses": [
+      {
+       "t": "400"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 7000,
+      "hi": 7000,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Ambracia"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "6,000"
+      }
+     ],
+     "losses": [
+      {
+       "t": "1,000"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 6000,
+      "hi": 6000,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-pylos",
+   "kind": "sea",
+   "at": [
+    21.7,
+    36.91667
+   ],
+   "order": 12,
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "50 ships"
+      },
+      {
+       "t": "90 hoplites"
+      },
+      {
+       "t": "~540 light troops"
+      }
+     ],
+     "losses": [
+      {
+       "t": "8 ships"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 50,
+      "hi": 50,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "60 ships"
+      },
+      {
+       "t": "Unknown troops"
+      }
+     ],
+     "losses": [
+      {
+       "t": "18 ships"
+      },
+      {
+       "t": "420 hoplites captured"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 60,
+      "hi": 60,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-sphacteria",
+   "kind": "land",
+   "at": [
+    21.66572,
+    36.93014
+   ],
+   "order": 13,
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "3,000+ soldiers"
+      },
+      {
+       "t": "8,000 lightly armed rowers"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Few"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 11000,
+      "hi": 11000,
+      "mark": "+",
+      "parts": [
+       3000,
+       8000
+      ]
+     }
+    },
+    {
+     "names": [
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "440"
+      }
+     ],
+     "losses": [
+      {
+       "t": "148 killed"
+      },
+      {
+       "t": "Remainder captured"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 440,
+      "hi": 440,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "congress-of-gela",
+   "kind": "event",
+   "at": [
+    14.25,
+    37.06667
+   ],
+   "order": null,
+   "placed": "gela"
+  },
+  {
+   "id": "battle-of-megara",
+   "kind": "land",
+   "at": [
+    23.34444,
+    37.99639
+   ],
+   "order": 14,
+   "placed": "megara",
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "600 Athenian hoplites under Hippocrates"
+      },
+      {
+       "t": "Unknown number of light-armed Plataeans and Athenian hoplites under Demosthenes"
+      },
+      {
+       "t": "4,000 Athenian hoplites and 600 cavalry in the second wave"
+      }
+     ],
+     "losses": [],
+     "count": {
+      "unit": "men",
+      "lo": 5200,
+      "hi": 5200,
+      "mark": "+",
+      "parts": [
+       600,
+       4000,
+       600
+      ]
+     }
+    },
+    {
+     "names": [
+      "Megara",
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "Megara",
+       "h": true
+      },
+      {
+       "t": "Unknown number of Megarian militia"
+      },
+      {
+       "t": "Brasidas' taskforce",
+       "h": true
+      },
+      {
+       "t": "2,700 Corinthian hoplites"
+      },
+      {
+       "t": "400 hoplites from Phlius"
+      },
+      {
+       "t": "700 hoplites from Sicyon"
+      },
+      {
+       "t": "Boeotian reinforcements",
+       "h": true
+      },
+      {
+       "t": "2,200 Boeotian hoplites"
+      },
+      {
+       "t": "600 Boeotian cavalry"
+      }
+     ],
+     "losses": [],
+     "count": {
+      "unit": "men",
+      "lo": 6600,
+      "hi": 6600,
+      "mark": "+",
+      "parts": [
+       2700,
+       400,
+       700,
+       2200,
+       600
+      ]
+     }
+    }
+   ],
+   "won": 2
+  },
+  {
+   "id": "battle-of-delium",
+   "kind": "land",
+   "at": [
+    23.64917,
+    38.34806
+   ],
+   "order": 15,
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "18,000 total",
+       "h": true
+      },
+      {
+       "t": "7,000 hoplites"
+      },
+      {
+       "t": "10,000 Metics"
+      },
+      {
+       "t": "1,000 cavalry"
+      }
+     ],
+     "losses": [
+      {
+       "t": "About 1,200"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 18000,
+      "hi": 18000,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Boeotia"
+     ],
+     "side": null,
+     "strength": [
+      {
+       "t": "18,500 total",
+       "h": true
+      },
+      {
+       "t": "7,000 hoplites"
+      },
+      {
+       "t": "10,000 light infantry"
+      },
+      {
+       "t": "1,000 cavalry"
+      },
+      {
+       "t": "500 peltasts"
+      }
+     ],
+     "losses": [
+      {
+       "t": "About 500"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 18500,
+      "hi": 18500,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 2
+  },
+  {
+   "id": "battle-of-lyncestis",
+   "kind": "land",
+   "at": [
+    21.3425,
+    41.01083
+   ],
+   "order": 16,
+   "placed": "heraclea-lyncestis",
+   "sides": [
+    {
+     "names": [
+      "Illyrians",
+      "Lynkestians"
+     ],
+     "side": null,
+     "strength": [
+      {
+       "t": "4,000 Illyrians"
+      }
+     ],
+     "losses": [],
+     "count": {
+      "unit": "men",
+      "lo": 4000,
+      "hi": 4000,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Sparta",
+      "Kingdom of Macedon"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "3,000 Greek hoplites"
+      },
+      {
+       "t": "1,000 Macedonian and Chalcidian cavalry"
+      }
+     ],
+     "losses": [],
+     "count": {
+      "unit": "men",
+      "lo": 4000,
+      "hi": 4000,
+      "mark": "",
+      "parts": [
+       3000,
+       1000
+      ]
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-amphipolis",
+   "kind": "land",
+   "at": [
+    23.84705,
+    40.82368
+   ],
+   "order": 17,
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "About 2,000"
+      }
+     ],
+     "losses": [
+      {
+       "t": "About 600"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 2000,
+      "hi": 2000,
+      "mark": "~",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "About 2,500"
+      }
+     ],
+     "losses": [
+      {
+       "t": "7"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 2500,
+      "hi": 2500,
+      "mark": "~",
+      "parts": null
+     }
+    }
+   ],
+   "won": 2
+  },
+  {
+   "id": "battle-of-mantinea-418-bc",
+   "kind": "land",
+   "at": [
+    22.4,
+    37.6
+   ],
+   "order": 18,
+   "sides": [
+    {
+     "names": [
+      "Sparta",
+      "Tegea",
+      "Heraea",
+      "Maenalia",
+      "Other Arcadian allies of Sparta"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "Total",
+       "h": true
+      },
+      {
+       "t": "About 9,200"
+      },
+      {
+       "t": "3,600 Spartans"
+      },
+      {
+       "t": "2,000 Brasidian veterans and Neodamodes"
+      },
+      {
+       "t": "600 Sciritae"
+      },
+      {
+       "t": "3,000 Arcadians (including 1,500 Tegeans)"
+      }
+     ],
+     "losses": [
+      {
+       "t": "About 300 Spartans with insignificant other allied casualties"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 9200,
+      "hi": 9200,
+      "mark": "~",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Argos",
+      "Athens",
+      "Mantinea",
+      "Other Arcadian allies of Argos"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "Total",
+       "h": true
+      },
+      {
+       "t": "About 9,300"
+      },
+      {
+       "t": "4,000–5,000 Argives"
+      },
+      {
+       "t": "1,300 Athenians"
+      },
+      {
+       "t": "2,000–3000 Mantineans, Cleonaeans, Orneans, Aeginetans and other allied forces"
+      }
+     ],
+     "losses": [
+      {
+       "t": "About 1,300 (800 Argives, 300 Mantineans, 200 Athenians and Aeginetans)"
+      }
+     ],
+     "count": {
+      "unit": "men",
+      "lo": 9300,
+      "hi": 9300,
+      "mark": "~",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-hysiae-417-bc",
+   "kind": "land",
+   "at": [
+    22.58588,
+    37.51984
+   ],
+   "order": 19,
+   "placed": "hysiae",
+   "sides": [
+    {
+     "names": [
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [],
+     "losses": [
+      {
+       "t": "Low"
+      }
+     ]
+    },
+    {
+     "names": [
+      "Argos",
+      "Hysiae"
+     ],
+     "side": null,
+     "strength": [],
+     "losses": [
+      {
+       "t": "Entire male population of Hysiae executed"
+      }
+     ]
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-orneae",
+   "kind": "land",
+   "at": [
+    22.55729,
+    37.71397
+   ],
+   "order": 20,
+   "placed": "orneae",
+   "sides": [
+    {
+     "names": [
+      "Orneae"
+     ],
+     "side": null,
+     "strength": [
+      {
+       "t": "Unknown"
+      }
+     ],
+     "losses": [],
+     "count": null
+    },
+    {
+     "names": [
+      "Argos",
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "1,200 Hoplites"
+      },
+      {
+       "t": "40 Triremes"
+      }
+     ],
+     "losses": [],
+     "count": {
+      "unit": "men",
+      "lo": 1200,
+      "hi": 1200,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 2
+  },
+  {
+   "id": "siege-of-melos",
+   "kind": "siege",
+   "at": [
+    24.41667,
+    36.68333
+   ],
+   "order": 21
+  },
+  {
+   "id": "sicilian-expedition",
+   "kind": "sea",
+   "at": [
+    15.2833,
+    37.0833
+   ],
+   "order": 22,
+   "sides": [
+    {
+     "names": [
+      "Delian League (led by Athens)",
+      "Segesta",
+      "Etruscans"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "Original expedition",
+       "h": true
+      },
+      {
+       "t": "5,100 hoplites (heavy infantry)"
+      },
+      {
+       "t": "480 archers"
+      },
+      {
+       "t": "700 slingers"
+      },
+      {
+       "t": "120 other light infantry"
+      },
+      {
+       "t": "30 cavalry"
+      },
+      {
+       "t": "134 triremes"
+      },
+      {
+       "t": "414 BC reinforcements",
+       "h": true
+      },
+      {
+       "t": "250 Athenian cavalry"
+      },
+      {
+       "t": "30 mounted archers"
+      },
+      {
+       "t": "400 Sicilian mercenary cavalry"
+      },
+      {
+       "t": "413 BC reinforcements",
+       "h": true
+      },
+      {
+       "t": "5,000 hoplites"
+      },
+      {
+       "t": "large number of light troops"
+      },
+      {
+       "t": "73 triremes"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Entire expeditionary force killed, captured or sold into slavery"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 134,
+      "hi": 134,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Peloponnesian League (led by Sparta)",
+      "Corinth",
+      "Syracuse"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "Initially",
+       "h": true
+      },
+      {
+       "t": "5,000–6,000 hoplites"
+      },
+      {
+       "t": "1,200 cavalry"
+      },
+      {
+       "t": "At least 100 triremes"
+      },
+      {
+       "t": "Gylippus's relief force",
+       "h": true
+      },
+      {
+       "t": "700 armed sailors"
+      },
+      {
+       "t": "1,000 hoplites"
+      },
+      {
+       "t": "1,000 Sicel warriors"
+      },
+      {
+       "t": "100 cavalry"
+      },
+      {
+       "t": "413 BC relief force from Greece",
+       "h": true
+      },
+      {
+       "t": "2,000 hoplites"
+      },
+      {
+       "t": "413 BC Sicilian relief force",
+       "h": true
+      },
+      {
+       "t": "2,300 soldiers"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Unknown"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 100,
+      "hi": 100,
+      "mark": "+",
+      "parts": null
+     }
+    }
+   ],
+   "won": 2
+  },
+  {
+   "id": "athenian-coup-of-411-bc",
+   "kind": "event",
+   "at": [
+    23.72,
+    37.97
+   ],
+   "order": null,
+   "placed": "classical-athens"
+  },
+  {
+   "id": "battle-of-syme",
+   "kind": "sea",
+   "at": [
+    27.83333,
+    36.58333
+   ],
+   "order": 23,
+   "placed": "syme",
+   "sides": [
+    {
+     "names": [
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "At least 27 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "3 ships"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 27,
+      "hi": 27,
+      "mark": "+",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "About 20 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "6 ships"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 20,
+      "hi": 20,
+      "mark": "~",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-eretria",
+   "kind": "sea",
+   "at": [
+    23.79056,
+    38.39806
+   ],
+   "order": 24,
+   "placed": "eretria",
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "36 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "22 ships"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 36,
+      "hi": 36,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "42 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Minimal"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 42,
+      "hi": 42,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 2
+  },
+  {
+   "id": "battle-of-cynossema",
+   "kind": "sea",
+   "at": [
+    26.38775,
+    40.14237
+   ],
+   "order": 25,
+   "sides": [
+    {
+     "names": [
+      "Athens and allies"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "76 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "15 ships"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 76,
+      "hi": 76,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Sparta and allies"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "86 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "21 ships"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 86,
+      "hi": 86,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-abydos",
+   "kind": "sea",
+   "at": [
+    26.405,
+    40.19528
+   ],
+   "order": 26,
+   "placed": "abydos",
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "74 ships + 18 ships (reinforcement)"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Minimal"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 92,
+      "hi": 92,
+      "mark": "",
+      "parts": [
+       74,
+       18
+      ]
+     }
+    },
+    {
+     "names": [
+      "Sparta and allies"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "97 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "30 ships"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 97,
+      "hi": 97,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-cyzicus",
+   "kind": "sea",
+   "at": [
+    27.89,
+    40.38
+   ],
+   "order": 27,
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "86 triremes"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Minimal"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 86,
+      "hi": 86,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Sparta",
+      "Achaemenid Empire"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "60–80 triremes"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Entire fleet"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 60,
+      "hi": 80,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-notium",
+   "kind": "sea",
+   "at": [
+    26.8475,
+    37.99278
+   ],
+   "order": 28,
+   "sides": [
+    {
+     "names": [
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "90 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "No Casualties"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 90,
+      "hi": 90,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "80 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "22 ships"
+      },
+      {
+       "t": "(15 captured, 7 sunk)"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 80,
+      "hi": 80,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "battle-of-mytilene-406-bc",
+   "kind": "sea",
+   "at": [
+    26.55472,
+    39.10361
+   ],
+   "order": 29,
+   "placed": "mytilene",
+   "sides": [
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "70 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "30 ships"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 70,
+      "hi": 70,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "170 ships"
+      }
+     ],
+     "losses": [],
+     "count": {
+      "unit": "ships",
+      "lo": 170,
+      "hi": 170,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 2
+  },
+  {
+   "id": "battle-of-arginusae",
+   "kind": "sea",
+   "at": [
+    26.8,
+    39.03333
+   ],
+   "order": 30,
+   "sides": [
+    {
+     "names": [
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "120 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "70 ships"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 120,
+      "hi": 120,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Athens"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "155 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "25 ships"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 155,
+      "hi": 155,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 2
+  },
+  {
+   "id": "battle-of-aegospotami",
+   "kind": "sea",
+   "at": [
+    26.55,
+    40.25
+   ],
+   "order": 31,
+   "sides": [
+    {
+     "names": [
+      "Sparta",
+      "Corinth",
+      "Peloponnesian League"
+     ],
+     "side": "sparta",
+     "strength": [
+      {
+       "t": "170 ships"
+      }
+     ],
+     "losses": [
+      {
+       "t": "Minimal"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 170,
+      "hi": 170,
+      "mark": "",
+      "parts": null
+     }
+    },
+    {
+     "names": [
+      "Athens",
+      "Delian League"
+     ],
+     "side": "athens",
+     "strength": [
+      {
+       "t": "180 ships"
+      },
+      {
+       "t": "36,000 men"
+      }
+     ],
+     "losses": [
+      {
+       "t": "160 ships"
+      },
+      {
+       "t": "3,000 sailors executed"
+      }
+     ],
+     "count": {
+      "unit": "ships",
+      "lo": 180,
+      "hi": 180,
+      "mark": "",
+      "parts": null
+     }
+    }
+   ],
+   "won": 1
+  },
+  {
+   "id": "phyle-campaign",
+   "kind": "event",
+   "at": [
+    23.637,
+    38.14
+   ],
+   "order": null,
+   "placed": "phyle"
+  },
+  {
+   "id": "elean-war",
+   "kind": "land",
+   "at": [
+    21.37493,
+    37.89131
+   ],
+   "order": null,
+   "placed": "elis",
+   "sides": [
+    {
+     "names": [
+      "Sparta"
+     ],
+     "side": "sparta",
+     "strength": [],
+     "losses": []
+    },
+    {
+     "names": [
+      "Elis"
+     ],
+     "side": null,
+     "strength": [],
+     "losses": []
+    }
+   ],
+   "won": 1
+  }
+ ],
+ "routes": [
+  {
+   "id": "sybota-corinth",
+   "event": "battle-of-sybota",
+   "node": null,
+   "after": null,
+   "year": -433,
+   "side": "sparta",
+   "by": "sea",
+   "who": "Corinthian fleet",
+   "path": [
+    [
+     22.88019,
+     37.90535
+    ],
+    [
+     22.885,
+     37.945
+    ],
+    [
+     22.685,
+     38.163
+    ],
+    [
+     22.505,
+     38.221
+    ],
+    [
+     22.095,
+     38.322
+    ],
+    [
+     21.895,
+     38.361
+    ],
+    [
+     21.525,
+     38.253
+    ],
+    [
+     21.125,
+     38.263
+    ],
+    [
+     20.705,
+     38.524
+    ],
+    [
+     20.505,
+     38.551
+    ],
+    [
+     20.371,
+     38.675
+    ],
+    [
+     20.336,
+     38.825
+    ],
+    [
+     20.316,
+     39.125
+    ],
+    [
+     20.108,
+     39.48
+    ],
+    [
+     19.955,
+     39.58
+    ],
+    [
+     19.905,
+     39.595
+    ],
+    [
+     19.87,
+     39.6
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Corinth",
+     "place": "ancient-corinth"
+    },
+    {
+     "i": 16,
+     "name": "Corcyra",
+     "place": "corfu"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-sybota",
+     "text": "Corinth, meanwhile, assembled a fleet of ships under the command of Xenoclides and prepared to sail to Corcyra."
+    }
+   ]
+  },
+  {
+   "id": "potidaea-athens",
+   "event": "battle-of-potidaea",
+   "node": null,
+   "after": null,
+   "year": -432,
+   "side": "athens",
+   "by": "sea",
+   "who": "Athenian fleet",
+   "path": [
+    [
+     23.72,
+     37.97
+    ],
+    [
+     23.695,
+     37.935
+    ],
+    [
+     23.716,
+     37.805
+    ],
+    [
+     23.895,
+     37.618
+    ],
+    [
+     24.025,
+     37.579
+    ],
+    [
+     24.155,
+     37.625
+    ],
+    [
+     24.425,
+     37.856
+    ],
+    [
+     24.588,
+     37.942
+    ],
+    [
+     24.662,
+     38.065
+    ],
+    [
+     24.638,
+     38.175
+    ],
+    [
+     24.238,
+     38.625
+    ],
+    [
+     23.842,
+     39.075
+    ],
+    [
+     23.629,
+     39.525
+    ],
+    [
+     23.491,
+     39.745
+    ],
+    [
+     23.288,
+     39.985
+    ],
+    [
+     23.258,
+     40.122
+    ],
+    [
+     23.315,
+     40.195
+    ],
+    [
+     23.3278,
+     40.1937
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Athens",
+     "place": "classical-athens",
+     "implied": true
+    },
+    {
+     "i": 17,
+     "name": "Potidaea",
+     "place": "potidaea"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-potidaea",
+     "text": "The Athenian fleet sailed for Potidaea, but when it arrived, Archestratus attacked the Macedonians instead, as the Potidaeans had already revolted and allied with Perdiccas."
+    },
+    {
+     "node": "battle-of-potidaea",
+     "text": "After some fighting against Perdiccas, the combined Athenian forces sailed to Potidaea and landed there."
+    }
+   ]
+  },
+  {
+   "id": "archidamus-attica",
+   "event": null,
+   "node": "archidamus-ii",
+   "after": null,
+   "year": -431,
+   "side": "sparta",
+   "by": "land",
+   "who": "Archidamus II",
+   "path": [
+    [
+     22.42361,
+     37.08194
+    ],
+    [
+     22.42,
+     37.5
+    ],
+    [
+     22.85,
+     37.88
+    ],
+    [
+     23.25,
+     38.02
+    ],
+    [
+     23.58,
+     38.09
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Sparta",
+     "place": "sparta",
+     "implied": true
+    },
+    {
+     "i": 4,
+     "name": "Attica"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "archidamus-ii",
+     "text": "He invaded Attica at the head of the Peloponnesian forces in the summers of 431 BC, 430 BC and 428 BC, and in 429 BC conducted operations against Plataea."
+    }
+   ]
+  },
+  {
+   "id": "rhium-cnemus",
+   "event": "battle-of-rhium",
+   "node": null,
+   "after": null,
+   "year": -429,
+   "side": "sparta",
+   "by": "land",
+   "who": "Cnemus",
+   "path": [
+    [
+     22.42361,
+     37.08194
+    ],
+    [
+     22.2,
+     37.5
+    ],
+    [
+     21.75,
+     38.15
+    ],
+    [
+     21.6,
+     38.36
+    ],
+    [
+     21.31667,
+     38.66667
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Sparta",
+     "place": "sparta"
+    },
+    {
+     "i": 4,
+     "name": "Stratus",
+     "place": "stratus"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-rhium",
+     "text": "He set out against Acarnania with 1,000 hoplites from Sparta, crossing over the Corinthian Gulf unnoticed by the Athenian fleet under Phormio."
+    },
+    {
+     "node": "battle-of-rhium",
+     "text": "Combining his forces with 2,000 troops sent from allied states, Cnemus moved against the Acarnanian city of Stratus."
+    }
+   ]
+  },
+  {
+   "id": "naupactus-reinforcements",
+   "event": "battle-of-naupactus",
+   "node": null,
+   "after": null,
+   "year": -429,
+   "side": "athens",
+   "by": "sea",
+   "who": "20 Athenian ships",
+   "path": [
+    [
+     23.72,
+     37.97
+    ],
+    [
+     23.695,
+     37.935
+    ],
+    [
+     23.685,
+     37.485
+    ],
+    [
+     23.685,
+     37.035
+    ],
+    [
+     23.695,
+     36.585
+    ],
+    [
+     23.713,
+     36.185
+    ],
+    [
+     23.919,
+     35.735
+    ],
+    [
+     24.013,
+     35.535
+    ],
+    [
+     24.015,
+     35.525
+    ],
+    [
+     24.01667,
+     35.51667
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Athens",
+     "place": "classical-athens"
+    },
+    {
+     "i": 9,
+     "name": "Cydonia",
+     "place": "cydonia"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-naupactus",
+     "text": "Phormio, meanwhile, sent to Athens for reinforcements, and twenty ships were sent out to him; these were ordered to first sail to Crete to attack Cydonia, and as a result did not arrive in time to participate in the battle."
+    }
+   ]
+  },
+  {
+   "id": "mytilene-athens",
+   "event": "mytilenean-revolt",
+   "node": null,
+   "after": null,
+   "year": -428,
+   "side": "athens",
+   "by": "sea",
+   "who": "Athenian fleet",
+   "path": [
+    [
+     23.72,
+     37.97
+    ],
+    [
+     23.695,
+     37.935
+    ],
+    [
+     23.716,
+     37.805
+    ],
+    [
+     23.895,
+     37.618
+    ],
+    [
+     24.025,
+     37.579
+    ],
+    [
+     24.155,
+     37.625
+    ],
+    [
+     24.425,
+     37.856
+    ],
+    [
+     24.601,
+     37.95
+    ],
+    [
+     25.045,
+     38.388
+    ],
+    [
+     25.175,
+     38.442
+    ],
+    [
+     25.575,
+     38.466
+    ],
+    [
+     25.765,
+     38.613
+    ],
+    [
+     26.045,
+     38.858
+    ],
+    [
+     26.245,
+     38.885
+    ],
+    [
+     26.525,
+     38.906
+    ],
+    [
+     26.638,
+     38.989
+    ],
+    [
+     26.642,
+     39.063
+    ],
+    [
+     26.575,
+     39.105
+    ],
+    [
+     26.55472,
+     39.10361
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Athens",
+     "place": "classical-athens",
+     "implied": true
+    },
+    {
+     "i": 18,
+     "name": "Mytilene",
+     "place": "mytilene"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "mytilenean-revolt",
+     "text": "When the Mytileneans refused to abandon their plans to unify Lesbos or their preparations for war, however, the Athenians resigned themselves to the necessity of a military response and dispatched a fleet to Mytilene; ten Mytilenean triremes which had been serving in the fleet were interned at Athens with their crews."
+    }
+   ]
+  },
+  {
+   "id": "mytilene-alcidas",
+   "event": "mytilenean-revolt",
+   "node": null,
+   "after": null,
+   "year": -427,
+   "side": "sparta",
+   "by": "sea",
+   "who": "Alcidas",
+   "path": [
+    [
+     22.42361,
+     37.08194
+    ],
+    [
+     22.605,
+     36.745
+    ],
+    [
+     22.909,
+     36.439
+    ],
+    [
+     23.155,
+     36.367
+    ],
+    [
+     23.275,
+     36.43
+    ],
+    [
+     23.725,
+     36.875
+    ],
+    [
+     23.895,
+     37.008
+    ],
+    [
+     24.345,
+     37.025
+    ],
+    [
+     24.505,
+     37.05
+    ],
+    [
+     24.695,
+     37.157
+    ],
+    [
+     24.995,
+     37.185
+    ],
+    [
+     25.205,
+     37.315
+    ],
+    [
+     25.435,
+     37.363
+    ],
+    [
+     25.745,
+     37.645
+    ],
+    [
+     26.195,
+     38.09
+    ],
+    [
+     26.365,
+     38.22
+    ],
+    [
+     26.38,
+     38.246
+    ],
+    [
+     26.385,
+     38.255
+    ],
+    [
+     26.37644,
+     38.25376
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Sparta",
+     "place": "sparta",
+     "implied": true
+    },
+    {
+     "i": 18,
+     "name": "Embatum",
+     "place": "embatum"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "alcidas",
+     "text": "However, the rebellion of Mytilene was crushed before his force could arrive, largely due to the leisurely pace with which Alcidas led the fleet, and he was forced to put into Embatum in Erythrae seven days after the town capitulated."
+    }
+   ]
+  },
+  {
+   "id": "aetolia-demosthenes",
+   "event": "aetolian-campaign",
+   "node": null,
+   "after": null,
+   "year": -426,
+   "side": "athens",
+   "by": "land",
+   "who": "Demosthenes",
+   "path": [
+    [
+     20.65,
+     38.71667
+    ],
+    [
+     21.0,
+     38.78
+    ],
+    [
+     21.45,
+     38.6
+    ],
+    [
+     22.16977,
+     38.49068
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Leucas",
+     "place": "leucas"
+    },
+    {
+     "i": 3,
+     "name": "Aegitium",
+     "place": "aegitium"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "aetolian-campaign",
+     "text": "Accordingly, he pulled up stakes at Leucas and set out for Aetolia."
+    },
+    {
+     "node": "aetolian-campaign",
+     "text": "After seizing the town of Aegitium, Demosthenes's army came under heavy attack from the surrounding high ground and was driven into a retreat that soon became a rout."
+    }
+   ]
+  },
+  {
+   "id": "olpae-ambracia",
+   "event": "battle-of-olpae",
+   "node": null,
+   "after": null,
+   "year": -426,
+   "side": "sparta",
+   "by": "land",
+   "who": "3,000 Ambraciot hoplites",
+   "path": [
+    [
+     20.987,
+     39.158
+    ],
+    [
+     21.17,
+     39.08
+    ],
+    [
+     21.149835,
+     38.949996
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Ambracia",
+     "place": "ambracia"
+    },
+    {
+     "i": 2,
+     "name": "Olpae"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-olpae",
+     "text": "In 426, 3,000 hoplites from Ambracia invaded Amphilochian Argos in Acarnania on a gulf of the Ionian Sea and occupied the fort of Olpae."
+    }
+   ]
+  },
+  {
+   "id": "pylos-athens",
+   "event": "battle-of-pylos",
+   "node": null,
+   "after": null,
+   "year": -425,
+   "side": "athens",
+   "by": "sea",
+   "who": "50 Athenian triremes",
+   "path": [
+    [
+     20.75,
+     37.8
+    ],
+    [
+     20.775,
+     37.845
+    ],
+    [
+     20.857,
+     37.869
+    ],
+    [
+     20.984,
+     37.806
+    ],
+    [
+     21.072,
+     37.685
+    ],
+    [
+     21.122,
+     37.505
+    ],
+    [
+     21.436,
+     37.145
+    ],
+    [
+     21.538,
+     36.981
+    ],
+    [
+     21.605,
+     36.925
+    ],
+    [
+     21.6,
+     36.93
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Zacynthus",
+     "place": "zacynthus"
+    },
+    {
+     "i": 9,
+     "name": "Pylos"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-pylos",
+     "text": "The Spartan fleet managed to slip past the Athenian fleet at Zacynthus, but Demosthenes anticipated its arrival and dispatched two of his triremes to inform the Athenian fleet of Pylos' plight; that fleet set out for Pylos as soon as it received the news."
+    },
+    {
+     "node": "battle-of-pylos",
+     "text": "While the Spartans' siege preparations were underway, the Athenian fleet, 50 triremes strong, arrived from Zacynthus."
+    }
+   ]
+  },
+  {
+   "id": "pylos-sparta",
+   "event": "battle-of-pylos",
+   "node": null,
+   "after": null,
+   "year": -425,
+   "side": "sparta",
+   "by": "sea",
+   "who": "Spartan fleet",
+   "path": [
+    [
+     19.87,
+     39.6
+    ],
+    [
+     19.905,
+     39.595
+    ],
+    [
+     20.073,
+     39.513
+    ],
+    [
+     20.238,
+     39.295
+    ],
+    [
+     20.311,
+     39.105
+    ],
+    [
+     20.313,
+     38.655
+    ],
+    [
+     20.284,
+     38.205
+    ],
+    [
+     20.376,
+     38.065
+    ],
+    [
+     20.685,
+     37.676
+    ],
+    [
+     21.025,
+     37.424
+    ],
+    [
+     21.475,
+     36.976
+    ],
+    [
+     21.575,
+     36.885
+    ],
+    [
+     21.58,
+     36.89
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Corcyra",
+     "place": "corfu"
+    },
+    {
+     "i": 12,
+     "name": "Pylos"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-pylos",
+     "text": "The establishment of an Athenian garrison in Spartan territory frightened the Spartan leadership, and the Spartan army, which had been ravaging Attica under the command of Agis, ended their expedition (the expedition only lasted 15 days) and marched home, while the Spartan fleet at Corcyra sailed to Pylos."
+    }
+   ]
+  },
+  {
+   "id": "delium-hippocrates",
+   "event": "battle-of-delium",
+   "node": null,
+   "after": null,
+   "year": -424,
+   "side": "athens",
+   "by": "land",
+   "who": "Hippocrates",
+   "path": [
+    [
+     23.72,
+     37.97
+    ],
+    [
+     23.76,
+     38.17
+    ],
+    [
+     23.64917,
+     38.34806
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Athens",
+     "place": "classical-athens",
+     "implied": true
+    },
+    {
+     "i": 2,
+     "name": "Delium"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-delium",
+     "text": "Eventually, Hippocrates arrived in Boeotia with 7,000 Athenian hoplites and 1,000 cavalry, they were accompanied by 10,000 Metics and other non-citizens, and began to fortify the temple at Delium."
+    }
+   ]
+  },
+  {
+   "id": "brasidas-north",
+   "event": null,
+   "node": "brasidas",
+   "after": "battle-of-delium",
+   "year": -424,
+   "side": "sparta",
+   "by": "land",
+   "who": "Brasidas",
+   "path": [
+    [
+     22.88019,
+     37.90535
+    ],
+    [
+     23.34444,
+     37.99639
+    ],
+    [
+     23.0,
+     38.35
+    ],
+    [
+     22.55,
+     38.85
+    ],
+    [
+     22.2,
+     39.6
+    ],
+    [
+     22.45,
+     40.1
+    ],
+    [
+     22.75,
+     40.62
+    ],
+    [
+     23.4,
+     40.62
+    ],
+    [
+     23.88611,
+     40.39083
+    ],
+    [
+     23.7,
+     40.62
+    ],
+    [
+     23.84705,
+     40.823681
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Corinth",
+     "place": "ancient-corinth"
+    },
+    {
+     "i": 1,
+     "name": "Megara",
+     "place": "megara"
+    },
+    {
+     "i": 4,
+     "name": "Thessaly",
+     "place": "larissa"
+    },
+    {
+     "i": 8,
+     "name": "Acanthus",
+     "place": "acanthus"
+    },
+    {
+     "i": 10,
+     "name": "Amphipolis"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "brasidas",
+     "text": "In 424 BC, while Brasidas mustered a force at Corinth for a campaign in Thrace, he frustrated an Athenian attack on Megara."
+    },
+    {
+     "node": "brasidas",
+     "text": "Immediately afterwards he marched through Thessaly at the head of 1,700 hoplites (700 helots and 1000 Peloponnesian mercenaries) and joined Perdiccas II of Macedon."
+    },
+    {
+     "node": "battle-of-amphipolis",
+     "text": "In late August, the Brasidians arrived at and took Acanthus on the Chalcidice."
+    },
+    {
+     "node": "battle-of-amphipolis",
+     "text": "Early December 424, Brasidas set out for his main objective: Amphipolis."
+    }
+   ]
+  },
+  {
+   "id": "amphipolis-cleon",
+   "event": "battle-of-amphipolis",
+   "node": null,
+   "after": null,
+   "year": -422,
+   "side": "athens",
+   "by": "sea",
+   "who": "Cleon",
+   "path": [
+    [
+     23.72,
+     37.97
+    ],
+    [
+     23.695,
+     37.935
+    ],
+    [
+     23.716,
+     37.805
+    ],
+    [
+     23.895,
+     37.618
+    ],
+    [
+     24.025,
+     37.579
+    ],
+    [
+     24.155,
+     37.625
+    ],
+    [
+     24.425,
+     37.856
+    ],
+    [
+     24.588,
+     37.942
+    ],
+    [
+     24.666,
+     38.075
+    ],
+    [
+     24.662,
+     38.325
+    ],
+    [
+     24.564,
+     38.525
+    ],
+    [
+     24.29,
+     38.835
+    ],
+    [
+     24.248,
+     39.185
+    ],
+    [
+     24.228,
+     39.425
+    ],
+    [
+     24.016,
+     39.725
+    ],
+    [
+     23.897,
+     39.945
+    ],
+    [
+     23.895,
+     39.985
+    ],
+    [
+     23.9,
+     39.98333
+    ],
+    [
+     23.895,
+     39.985
+    ],
+    [
+     23.921,
+     39.917
+    ],
+    [
+     23.996,
+     39.909
+    ],
+    [
+     24.215,
+     40.037
+    ],
+    [
+     24.382,
+     40.082
+    ],
+    [
+     24.432,
+     40.166
+    ],
+    [
+     24.363,
+     40.285
+    ],
+    [
+     23.976,
+     40.65
+    ],
+    [
+     23.879,
+     40.766
+    ],
+    [
+     23.875,
+     40.775
+    ],
+    [
+     23.89065,
+     40.78875
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Athens",
+     "place": "classical-athens",
+     "implied": true
+    },
+    {
+     "i": 17,
+     "name": "Torone",
+     "place": "torone"
+    },
+    {
+     "i": 28,
+     "name": "Eion",
+     "place": "eion"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-amphipolis",
+     "text": "When the armistice ended in 422, Cleon arrived in Thrace with a force of 30 ships, 1,200 hoplites, and 300 cavalry, along with many other troops from Athens' allies."
+    },
+    {
+     "node": "battle-of-amphipolis",
+     "text": "He recaptured Torone and Scione; at Torone, the Spartan commander Pasitelidas was taken captive back to Athens."
+    },
+    {
+     "node": "battle-of-amphipolis",
+     "text": "Cleon then took up position at Eion, while Brasidas took his position at Cerdylion, a nearby elevated settlement on the other side of the Strymon (also Latinized as Cerdylium)."
+    }
+   ]
+  },
+  {
+   "id": "mantinea-agis",
+   "event": "battle-of-mantinea-418-bc",
+   "node": null,
+   "after": null,
+   "year": -418,
+   "side": "sparta",
+   "by": "land",
+   "who": "Agis II",
+   "path": [
+    [
+     22.42361,
+     37.08194
+    ],
+    [
+     22.38,
+     37.27
+    ],
+    [
+     22.4205,
+     37.45533
+    ],
+    [
+     22.39287,
+     37.61764
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Sparta",
+     "place": "sparta",
+     "implied": true
+    },
+    {
+     "i": 2,
+     "name": "Tegea",
+     "place": "tegea"
+    },
+    {
+     "i": 3,
+     "name": "Mantinea",
+     "place": "mantinea"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "agis-ii",
+     "text": "The Spartans immediately sent their whole force under the command of Agis."
+    },
+    {
+     "node": "agis-ii",
+     "text": "He restored stability at Tegea, and then marched to Mantineia."
+    }
+   ]
+  },
+  {
+   "id": "melos-athens",
+   "event": "siege-of-melos",
+   "node": null,
+   "after": null,
+   "year": -416,
+   "side": "athens",
+   "by": "sea",
+   "who": "38 ships",
+   "path": [
+    [
+     23.72,
+     37.97
+    ],
+    [
+     23.695,
+     37.935
+    ],
+    [
+     23.716,
+     37.805
+    ],
+    [
+     23.809,
+     37.625
+    ],
+    [
+     23.84,
+     37.415
+    ],
+    [
+     24.175,
+     37.055
+    ],
+    [
+     24.365,
+     36.825
+    ],
+    [
+     24.405,
+     36.715
+    ],
+    [
+     24.4,
+     36.72
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Athens",
+     "place": "classical-athens"
+    },
+    {
+     "i": 8,
+     "name": "Melos"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "siege-of-melos",
+     "text": "Athens invaded Melos in the summer of 416 BC and demanded that the Melians surrender and pay tribute to Athens or face annihilation."
+    },
+    {
+     "node": "siege-of-melos",
+     "text": "The fleet that transported this army had 38 ships: 30 from Athens, 6 from Chios, and 2 from Lesbos."
+    }
+   ]
+  },
+  {
+   "id": "sicily-athens",
+   "event": "sicilian-expedition",
+   "node": null,
+   "after": null,
+   "year": -415,
+   "side": "athens",
+   "by": "sea",
+   "who": "Athenian fleet",
+   "path": [
+    [
+     23.72,
+     37.97
+    ],
+    [
+     23.695,
+     37.935
+    ],
+    [
+     23.665,
+     37.675
+    ],
+    [
+     23.649,
+     37.385
+    ],
+    [
+     23.495,
+     37.195
+    ],
+    [
+     23.306,
+     36.975
+    ],
+    [
+     23.285,
+     36.705
+    ],
+    [
+     23.269,
+     36.456
+    ],
+    [
+     23.192,
+     36.377
+    ],
+    [
+     23.075,
+     36.38
+    ],
+    [
+     22.845,
+     36.415
+    ],
+    [
+     22.595,
+     36.395
+    ],
+    [
+     22.445,
+     36.369
+    ],
+    [
+     22.305,
+     36.457
+    ],
+    [
+     22.125,
+     36.598
+    ],
+    [
+     21.775,
+     36.637
+    ],
+    [
+     21.565,
+     36.805
+    ],
+    [
+     21.115,
+     37.255
+    ],
+    [
+     20.665,
+     37.696
+    ],
+    [
+     20.385,
+     38.055
+    ],
+    [
+     20.278,
+     38.205
+    ],
+    [
+     20.265,
+     38.655
+    ],
+    [
+     20.281,
+     39.065
+    ],
+    [
+     20.274,
+     39.185
+    ],
+    [
+     20.108,
+     39.48
+    ],
+    [
+     19.955,
+     39.58
+    ],
+    [
+     19.905,
+     39.595
+    ],
+    [
+     19.87,
+     39.6
+    ],
+    [
+     19.905,
+     39.595
+    ],
+    [
+     19.924,
+     39.6
+    ],
+    [
+     19.93,
+     39.605
+    ],
+    [
+     19.954,
+     39.763
+    ],
+    [
+     19.95,
+     39.782
+    ],
+    [
+     19.943,
+     39.799
+    ],
+    [
+     19.854,
+     39.869
+    ],
+    [
+     19.695,
+     39.871
+    ],
+    [
+     19.265,
+     39.728
+    ],
+    [
+     18.815,
+     39.725
+    ],
+    [
+     18.505,
+     39.715
+    ],
+    [
+     18.505,
+     39.715
+    ],
+    [
+     18.055,
+     39.283
+    ],
+    [
+     17.835,
+     39.115
+    ],
+    [
+     17.445,
+     38.745
+    ],
+    [
+     17.445,
+     38.745
+    ],
+    [
+     17.085,
+     38.405
+    ],
+    [
+     16.845,
+     38.332
+    ],
+    [
+     16.395,
+     37.904
+    ],
+    [
+     16.305,
+     37.845
+    ],
+    [
+     16.305,
+     37.845
+    ],
+    [
+     15.855,
+     37.817
+    ],
+    [
+     15.525,
+     37.799
+    ],
+    [
+     15.165,
+     37.511
+    ],
+    [
+     15.105,
+     37.495
+    ],
+    [
+     15.09028,
+     37.5
+    ],
+    [
+     15.105,
+     37.495
+    ],
+    [
+     15.319,
+     37.255
+    ],
+    [
+     15.339,
+     37.122
+    ],
+    [
+     15.31,
+     37.073
+    ],
+    [
+     15.295,
+     37.065
+    ],
+    [
+     15.2875,
+     37.06917
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Athens",
+     "place": "classical-athens",
+     "implied": true
+    },
+    {
+     "i": 27,
+     "name": "Corcyra",
+     "place": "corfu"
+    },
+    {
+     "i": 53,
+     "name": "Catania",
+     "place": "catania"
+    },
+    {
+     "i": 59,
+     "name": "Syracuse",
+     "place": "syracuse-sicily"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "sicilian-expedition",
+     "text": "The Athenian fleet first sailed to Corcyra to meet up with their allies, and the ships were divided into three sections, one for each commander."
+    },
+    {
+     "node": "sicilian-expedition",
+     "text": "The fleet proceeded to Catania, where an Athenian ship arrived to inform Alcibiades that he was under arrest, not only for the destruction of the hermai, but also for supposedly profaning the Eleusinian Mysteries."
+    },
+    {
+     "node": "sicilian-expedition",
+     "text": "While the Syracusans were marching to Catania, they learned the Athenians had boarded their ships and sailed into the Great Harbour at Syracuse."
+    }
+   ]
+  },
+  {
+   "id": "sicily-gylippus",
+   "event": "sicilian-expedition",
+   "node": null,
+   "after": null,
+   "year": -414,
+   "side": "sparta",
+   "by": "land",
+   "who": "Gylippus",
+   "path": [
+    [
+     13.82399,
+     37.974
+    ],
+    [
+     14.3,
+     37.6
+    ],
+    [
+     14.85,
+     37.25
+    ],
+    [
+     15.2875,
+     37.06917
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Himera",
+     "place": "himera"
+    },
+    {
+     "i": 3,
+     "name": "Syracuse",
+     "place": "syracuse-sicily"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "sicilian-expedition",
+     "text": "In the spring of 414 BC, reinforcements arrived from Athens, consisting of 250 cavalry, 30 mounted archers, and 300 talents of silver, which was used to pay for 400 more cavalry from their Sicilian allies."
+    },
+    {
+     "node": "sicilian-expedition",
+     "text": "Soon after this, the Spartan general Gylippus, responding to the call for help, landed at Himera."
+    },
+    {
+     "node": "sicilian-expedition",
+     "text": "He marched towards Syracuse with 700 armed sailors, 1,000 hoplites from Himera and Selinus, 100+ cavalry, and 1,000 Sicels."
+    }
+   ]
+  },
+  {
+   "id": "decelea-agis",
+   "event": null,
+   "node": "agis-ii",
+   "after": null,
+   "year": -413,
+   "side": "sparta",
+   "by": "land",
+   "who": "Agis II",
+   "path": [
+    [
+     22.42361,
+     37.08194
+    ],
+    [
+     22.42,
+     37.5
+    ],
+    [
+     22.85,
+     37.88
+    ],
+    [
+     23.35,
+     38.05
+    ],
+    [
+     23.7786,
+     38.11
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Sparta",
+     "place": "sparta",
+     "implied": true
+    },
+    {
+     "i": 4,
+     "name": "Decelea",
+     "place": "decelea"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "agis-ii",
+     "text": "In the spring of 413 BC, Agis entered Attica with a Peloponnesian army, and fortified Decelea; and in the winter of the same year, after the news of the disastrous fate of the Sicilian Expedition had reached Greece, he marched northwards to levy contributions on the allies of Sparta, for the purpose of constructing a fleet."
+    }
+   ]
+  },
+  {
+   "id": "syme-samos",
+   "event": "battle-of-syme",
+   "node": null,
+   "after": null,
+   "year": -411,
+   "side": "athens",
+   "by": "sea",
+   "who": "Athenian fleet",
+   "path": [
+    [
+     26.83333,
+     37.75
+    ],
+    [
+     26.885,
+     37.785
+    ],
+    [
+     26.835,
+     37.87
+    ],
+    [
+     26.715,
+     37.882
+    ],
+    [
+     26.574,
+     37.806
+    ],
+    [
+     26.546,
+     37.724
+    ],
+    [
+     26.655,
+     37.575
+    ],
+    [
+     27.099,
+     37.131
+    ],
+    [
+     27.248,
+     36.96
+    ],
+    [
+     27.374,
+     36.892
+    ],
+    [
+     27.37,
+     36.805
+    ],
+    [
+     27.359,
+     36.7
+    ],
+    [
+     27.365,
+     36.685
+    ],
+    [
+     27.375,
+     36.68583
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Samos",
+     "place": "samos"
+    },
+    {
+     "i": 13,
+     "name": "Cnidus",
+     "place": "cnidus"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-syme",
+     "text": "The rest of the Athenian fleet came out from Samos and sailed to Cnidus, but neither side was willing to fight another battle."
+    }
+   ]
+  },
+  {
+   "id": "eretria-thymochares",
+   "event": "battle-of-eretria",
+   "node": null,
+   "after": null,
+   "year": -411,
+   "side": "athens",
+   "by": "sea",
+   "who": "Thymochares",
+   "path": [
+    [
+     23.72,
+     37.97
+    ],
+    [
+     23.695,
+     37.935
+    ],
+    [
+     23.716,
+     37.805
+    ],
+    [
+     23.895,
+     37.618
+    ],
+    [
+     24.025,
+     37.579
+    ],
+    [
+     24.141,
+     37.618
+    ],
+    [
+     24.2,
+     37.715
+    ],
+    [
+     24.127,
+     37.985
+    ],
+    [
+     24.102,
+     38.185
+    ],
+    [
+     23.994,
+     38.305
+    ],
+    [
+     23.795,
+     38.395
+    ],
+    [
+     23.79056,
+     38.39806
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Athens",
+     "place": "classical-athens",
+     "implied": true
+    },
+    {
+     "i": 11,
+     "name": "Eretria",
+     "place": "eretria"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-eretria",
+     "text": "The Athenians tried to prevent the Euboeans from switching sides by sending a squadron to Eretria under Thymochares."
+    }
+   ]
+  },
+  {
+   "id": "cynossema-mindarus",
+   "event": "battle-of-cynossema",
+   "node": null,
+   "after": null,
+   "year": -411,
+   "side": "sparta",
+   "by": "sea",
+   "who": "Mindarus, 73 ships",
+   "path": [
+    [
+     27.27833,
+     37.53028
+    ],
+    [
+     27.205,
+     37.565
+    ],
+    [
+     26.815,
+     37.566
+    ],
+    [
+     26.595,
+     37.638
+    ],
+    [
+     26.145,
+     38.05
+    ],
+    [
+     25.925,
+     38.125
+    ],
+    [
+     25.833,
+     38.226
+    ],
+    [
+     25.849,
+     38.308
+    ],
+    [
+     25.965,
+     38.37
+    ],
+    [
+     25.985,
+     38.375
+    ],
+    [
+     26.065,
+     38.3775
+    ],
+    [
+     25.985,
+     38.375
+    ],
+    [
+     25.856,
+     38.425
+    ],
+    [
+     25.785,
+     38.525
+    ],
+    [
+     25.822,
+     38.62
+    ],
+    [
+     25.945,
+     38.682
+    ],
+    [
+     26.085,
+     38.743
+    ],
+    [
+     26.265,
+     38.872
+    ],
+    [
+     26.545,
+     38.914
+    ],
+    [
+     26.638,
+     38.998
+    ],
+    [
+     26.645,
+     39.075
+    ],
+    [
+     26.645,
+     39.075
+    ],
+    [
+     26.575,
+     39.225
+    ],
+    [
+     26.414,
+     39.395
+    ],
+    [
+     26.255,
+     39.423
+    ],
+    [
+     26.077,
+     39.427
+    ],
+    [
+     26.002,
+     39.507
+    ],
+    [
+     25.944,
+     39.845
+    ],
+    [
+     26.036,
+     39.965
+    ],
+    [
+     26.311,
+     40.086
+    ],
+    [
+     26.399,
+     40.186
+    ],
+    [
+     26.405,
+     40.195
+    ],
+    [
+     26.405,
+     40.19528
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Miletus",
+     "place": "miletus"
+    },
+    {
+     "i": 10,
+     "name": "Chios",
+     "place": "chios"
+    },
+    {
+     "i": 32,
+     "name": "Abydos",
+     "place": "abydos"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "mindarus",
+     "text": "Mindarus set out from Miletus with 73 ships; a storm forced him ashore at Chios, but he remained there only a few days."
+    },
+    {
+     "node": "mindarus",
+     "text": "Sailing with haste to avoid an Athenian fleet that had been brought up from Samos to oppose him, he succeeded in bringing his fleet between Lesbos and the mainland and into the Hellespont, where he brushed aside a small Athenian fleet and joined the few allied ships in the region in the Spartan base at Abydos."
+    }
+   ]
+  },
+  {
+   "id": "cynossema-thrasybulus",
+   "event": "battle-of-cynossema",
+   "node": null,
+   "after": null,
+   "year": -411,
+   "side": "athens",
+   "by": "sea",
+   "who": "Thrasybulus",
+   "path": [
+    [
+     26.83333,
+     37.75
+    ],
+    [
+     26.885,
+     37.785
+    ],
+    [
+     26.835,
+     37.87
+    ],
+    [
+     26.655,
+     37.895
+    ],
+    [
+     26.285,
+     37.911
+    ],
+    [
+     26.025,
+     38.076
+    ],
+    [
+     25.859,
+     38.18
+    ],
+    [
+     25.791,
+     38.305
+    ],
+    [
+     25.742,
+     38.755
+    ],
+    [
+     25.705,
+     38.895
+    ],
+    [
+     25.705,
+     38.895
+    ],
+    [
+     25.715,
+     39.345
+    ],
+    [
+     25.736,
+     39.535
+    ],
+    [
+     25.987,
+     39.919
+    ],
+    [
+     26.205,
+     40.04
+    ],
+    [
+     26.235,
+     40.055
+    ],
+    [
+     26.23056,
+     40.05972
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Samos",
+     "place": "samos"
+    },
+    {
+     "i": 16,
+     "name": "Elaeus",
+     "place": "elaeus"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "mindarus",
+     "text": "Sailing with haste to avoid an Athenian fleet that had been brought up from Samos to oppose him, he succeeded in bringing his fleet between Lesbos and the mainland and into the Hellespont, where he brushed aside a small Athenian fleet and joined the few allied ships in the region in the Spartan base at Abydos."
+    },
+    {
+     "node": "battle-of-cynossema",
+     "text": "Accordingly, Thrasybulus, assuming overall command, led the fleet to Elaeus on the tip of the Gallipoli peninsula, where the Athenians spent five days preparing to challenge the 86 Spartan ships at Abydos with their 76 ships."
+    }
+   ]
+  },
+  {
+   "id": "abydos-dorieus",
+   "event": "battle-of-abydos",
+   "node": null,
+   "after": null,
+   "year": -411,
+   "side": "sparta",
+   "by": "sea",
+   "who": "Dorieus",
+   "path": [
+    [
+     28.21667,
+     36.43333
+    ],
+    [
+     28.195,
+     36.435
+    ],
+    [
+     28.055,
+     36.48
+    ],
+    [
+     27.605,
+     36.48
+    ],
+    [
+     27.355,
+     36.534
+    ],
+    [
+     27.135,
+     36.518
+    ],
+    [
+     26.875,
+     36.678
+    ],
+    [
+     26.425,
+     37.125
+    ],
+    [
+     26.125,
+     37.4
+    ],
+    [
+     25.937,
+     37.483
+    ],
+    [
+     25.855,
+     37.605
+    ],
+    [
+     25.845,
+     38.055
+    ],
+    [
+     25.782,
+     38.425
+    ],
+    [
+     25.755,
+     38.785
+    ],
+    [
+     25.771,
+     39.205
+    ],
+    [
+     25.889,
+     39.435
+    ],
+    [
+     25.911,
+     39.815
+    ],
+    [
+     26.026,
+     39.956
+    ],
+    [
+     26.185,
+     40.021
+    ],
+    [
+     26.205,
+     40.025
+    ],
+    [
+     26.2,
+     40.03
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Rhodes",
+     "place": "rhodes"
+    },
+    {
+     "i": 20,
+     "name": "Hellespont"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-abydos",
+     "text": "Dorieus, accordingly, sailed north from Rhodes towards the Hellespont."
+    }
+   ]
+  },
+  {
+   "id": "cyzicus-athens",
+   "event": "battle-of-cyzicus",
+   "node": null,
+   "after": null,
+   "year": -410,
+   "side": "athens",
+   "by": "sea",
+   "who": "Athenian fleet",
+   "path": [
+    [
+     26.4225,
+     40.23278
+    ],
+    [
+     26.425,
+     40.225
+    ],
+    [
+     26.338,
+     40.11
+    ],
+    [
+     26.216,
+     40.042
+    ],
+    [
+     26.156,
+     40.049
+    ],
+    [
+     26.121,
+     40.118
+    ],
+    [
+     26.15,
+     40.324
+    ],
+    [
+     26.265,
+     40.432
+    ],
+    [
+     26.565,
+     40.557
+    ],
+    [
+     26.745,
+     40.565
+    ],
+    [
+     26.74083,
+     40.54722
+    ],
+    [
+     26.745,
+     40.565
+    ],
+    [
+     26.545,
+     40.553
+    ],
+    [
+     26.305,
+     40.485
+    ],
+    [
+     26.155,
+     40.335
+    ],
+    [
+     26.119,
+     40.136
+    ],
+    [
+     26.15,
+     40.052
+    ],
+    [
+     26.216,
+     40.041
+    ],
+    [
+     26.337,
+     40.11
+    ],
+    [
+     26.401,
+     40.19
+    ],
+    [
+     26.41,
+     40.196
+    ],
+    [
+     26.755,
+     40.433
+    ],
+    [
+     27.205,
+     40.534
+    ],
+    [
+     27.589,
+     40.551
+    ],
+    [
+     27.632,
+     40.582
+    ],
+    [
+     27.645,
+     40.595
+    ],
+    [
+     27.63,
+     40.62
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Sestos",
+     "place": "sestos"
+    },
+    {
+     "i": 10,
+     "name": "Cardia",
+     "place": "cardia"
+    },
+    {
+     "i": 26,
+     "name": "Proconnesus",
+     "place": "proconnesus"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-cyzicus",
+     "text": "The Athenian fleet in the Hellespont withdrew from its base at Sestos to Cardia to avoid the superior Spartan force, and to regroup under Alcibiades, Theramenes and Thrasybulus."
+    },
+    {
+     "node": "battle-of-cyzicus",
+     "text": "The Athenian force entered the Hellespont, and, passing the Spartan base at Abydos by night so as to conceal their numbers, established a base on the island of Proconnesus (modern-day Marmara), just northwest of Cyzicus."
+    }
+   ]
+  },
+  {
+   "id": "lysander-ephesus",
+   "event": null,
+   "node": "lysander",
+   "after": null,
+   "year": -407,
+   "side": "sparta",
+   "by": "sea",
+   "who": "Lysander",
+   "path": [
+    [
+     22.42361,
+     37.08194
+    ],
+    [
+     22.605,
+     36.745
+    ],
+    [
+     22.909,
+     36.439
+    ],
+    [
+     23.205,
+     36.347
+    ],
+    [
+     23.655,
+     36.344
+    ],
+    [
+     23.955,
+     36.266
+    ],
+    [
+     24.405,
+     36.265
+    ],
+    [
+     24.855,
+     36.265
+    ],
+    [
+     25.305,
+     36.265
+    ],
+    [
+     25.755,
+     36.265
+    ],
+    [
+     26.205,
+     36.265
+    ],
+    [
+     26.655,
+     36.265
+    ],
+    [
+     27.105,
+     36.265
+    ],
+    [
+     27.455,
+     36.282
+    ],
+    [
+     27.905,
+     36.418
+    ],
+    [
+     28.085,
+     36.474
+    ],
+    [
+     28.195,
+     36.435
+    ],
+    [
+     28.21667,
+     36.43333
+    ],
+    [
+     28.195,
+     36.435
+    ],
+    [
+     28.055,
+     36.48
+    ],
+    [
+     27.605,
+     36.48
+    ],
+    [
+     27.415,
+     36.583
+    ],
+    [
+     27.268,
+     36.725
+    ],
+    [
+     27.235,
+     36.825
+    ],
+    [
+     27.23333,
+     36.85
+    ],
+    [
+     27.235,
+     36.825
+    ],
+    [
+     27.34,
+     36.81
+    ],
+    [
+     27.382,
+     36.865
+    ],
+    [
+     27.331,
+     36.924
+    ],
+    [
+     27.216,
+     36.985
+    ],
+    [
+     27.168,
+     37.105
+    ],
+    [
+     27.126,
+     37.454
+    ],
+    [
+     27.18,
+     37.542
+    ],
+    [
+     27.188,
+     37.55
+    ],
+    [
+     27.205,
+     37.565
+    ],
+    [
+     27.27833,
+     37.53028
+    ],
+    [
+     27.205,
+     37.565
+    ],
+    [
+     26.815,
+     37.566
+    ],
+    [
+     26.595,
+     37.638
+    ],
+    [
+     26.145,
+     38.05
+    ],
+    [
+     25.925,
+     38.125
+    ],
+    [
+     25.833,
+     38.226
+    ],
+    [
+     25.849,
+     38.308
+    ],
+    [
+     25.965,
+     38.37
+    ],
+    [
+     25.985,
+     38.375
+    ],
+    [
+     26.065,
+     38.3775
+    ],
+    [
+     25.985,
+     38.375
+    ],
+    [
+     25.854,
+     38.315
+    ],
+    [
+     25.831,
+     38.235
+    ],
+    [
+     25.926,
+     38.125
+    ],
+    [
+     26.075,
+     38.077
+    ],
+    [
+     26.505,
+     38.06
+    ],
+    [
+     26.955,
+     37.927
+    ],
+    [
+     27.265,
+     37.945
+    ],
+    [
+     27.34194,
+     37.94111
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Sparta",
+     "place": "sparta",
+     "implied": true
+    },
+    {
+     "i": 17,
+     "name": "Rhodes",
+     "place": "rhodes"
+    },
+    {
+     "i": 24,
+     "name": "Cos",
+     "place": "cos"
+    },
+    {
+     "i": 35,
+     "name": "Miletus",
+     "place": "miletus"
+    },
+    {
+     "i": 45,
+     "name": "Chios",
+     "place": "chios"
+    },
+    {
+     "i": 54,
+     "name": "Ephesus",
+     "place": "ephesus"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-notium",
+     "text": "In 407 BC, Lysander was appointed as navarch, commander of the Spartan fleet, replacing the deceased Mindarus."
+    },
+    {
+     "node": "lysander",
+     "text": "He sailed to Rhodes, where he collected some more ships, and made his way to Cos, Miletus, Chios, gathering ships, until he finally arrived at Ephesus, which he turned into the Peloponnesian League's main naval base for the Aegean."
+    }
+   ]
+  },
+  {
+   "id": "notium-alcibiades",
+   "event": "battle-of-notium",
+   "node": null,
+   "after": null,
+   "year": -406,
+   "side": "athens",
+   "by": "sea",
+   "who": "Alcibiades",
+   "path": [
+    [
+     27.1975,
+     37.9928
+    ],
+    [
+     27.195,
+     37.975
+    ],
+    [
+     27.025,
+     37.936
+    ],
+    [
+     26.575,
+     37.94
+    ],
+    [
+     26.445,
+     38.01
+    ],
+    [
+     26.215,
+     38.24
+    ],
+    [
+     26.222,
+     38.345
+    ],
+    [
+     26.299,
+     38.505
+    ],
+    [
+     26.3,
+     38.663
+    ],
+    [
+     26.386,
+     38.738
+    ],
+    [
+     26.535,
+     38.741
+    ],
+    [
+     26.735,
+     38.665
+    ],
+    [
+     26.75806,
+     38.6675
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Notium",
+     "implied": true
+    },
+    {
+     "i": 12,
+     "name": "Phocaea",
+     "place": "phocaea"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-notium",
+     "text": "Accordingly, Alcibiades sailed north with a few troopships to assist Thrasybulus in the siege of Phocaea."
+    }
+   ]
+  },
+  {
+   "id": "mytilene-conon",
+   "event": "battle-of-mytilene-406-bc",
+   "node": null,
+   "after": null,
+   "year": -406,
+   "side": "athens",
+   "by": "sea",
+   "who": "Conon",
+   "path": [
+    [
+     26.83333,
+     37.75
+    ],
+    [
+     26.885,
+     37.785
+    ],
+    [
+     26.81,
+     37.923
+    ],
+    [
+     26.675,
+     38.009
+    ],
+    [
+     26.345,
+     38.092
+    ],
+    [
+     26.219,
+     38.225
+    ],
+    [
+     26.218,
+     38.335
+    ],
+    [
+     26.299,
+     38.505
+    ],
+    [
+     26.3,
+     38.665
+    ],
+    [
+     26.475,
+     38.856
+    ],
+    [
+     26.648,
+     38.998
+    ],
+    [
+     26.665,
+     39.095
+    ],
+    [
+     26.574,
+     39.28
+    ],
+    [
+     26.625,
+     39.345
+    ],
+    [
+     26.62167,
+     39.3475
+    ],
+    [
+     26.625,
+     39.345
+    ],
+    [
+     26.57,
+     39.279
+    ],
+    [
+     26.575,
+     39.105
+    ],
+    [
+     26.55472,
+     39.10361
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Samos",
+     "place": "samos"
+    },
+    {
+     "i": 14,
+     "name": "Hekatonnesi",
+     "place": "hekatonnesi"
+    },
+    {
+     "i": 18,
+     "name": "Mytilene",
+     "place": "mytilene"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-arginusae",
+     "text": "To defend Lesbos, Conon was forced to move his numerically-inferior fleet from Samos to the Hekatonnesi Islands near Methymna."
+    },
+    {
+     "node": "battle-of-arginusae",
+     "text": "When Callicratidas attacked him, however, with a fleet that had swollen to a size of 170 ships, Conon was forced to flee to Mytilene, where at the Battle of Mytilene, he was blockaded with his fleet after losing 30 ships in a clash at the mouth of the harbor."
+    }
+   ]
+  },
+  {
+   "id": "arginusae-relief",
+   "event": "battle-of-arginusae",
+   "node": null,
+   "after": null,
+   "year": -406,
+   "side": "athens",
+   "by": "sea",
+   "who": "Athenian relief fleet",
+   "path": [
+    [
+     23.72,
+     37.97
+    ],
+    [
+     23.695,
+     37.935
+    ],
+    [
+     23.716,
+     37.805
+    ],
+    [
+     23.895,
+     37.618
+    ],
+    [
+     24.035,
+     37.578
+    ],
+    [
+     24.165,
+     37.618
+    ],
+    [
+     24.544,
+     37.886
+    ],
+    [
+     24.725,
+     38.044
+    ],
+    [
+     24.995,
+     38.065
+    ],
+    [
+     25.445,
+     38.065
+    ],
+    [
+     25.895,
+     38.065
+    ],
+    [
+     26.265,
+     38.049
+    ],
+    [
+     26.665,
+     37.9
+    ],
+    [
+     26.835,
+     37.87
+    ],
+    [
+     26.885,
+     37.785
+    ],
+    [
+     26.83333,
+     37.75
+    ],
+    [
+     26.885,
+     37.785
+    ],
+    [
+     26.81,
+     37.923
+    ],
+    [
+     26.675,
+     38.009
+    ],
+    [
+     26.345,
+     38.092
+    ],
+    [
+     26.219,
+     38.225
+    ],
+    [
+     26.218,
+     38.335
+    ],
+    [
+     26.298,
+     38.505
+    ],
+    [
+     26.233,
+     38.685
+    ],
+    [
+     26.205,
+     38.745
+    ],
+    [
+     26.205,
+     38.745
+    ],
+    [
+     26.395,
+     38.862
+    ],
+    [
+     26.675,
+     38.975
+    ],
+    [
+     26.795,
+     39.025
+    ],
+    [
+     26.8,
+     39.03
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Athens",
+     "place": "classical-athens"
+    },
+    {
+     "i": 15,
+     "name": "Samos",
+     "place": "samos"
+    },
+    {
+     "i": 29,
+     "name": "Arginusae"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-mytilene-406-bc",
+     "text": "Upon hearing of Conon's plight, Athens dispatched a fleet of one hundred and ten ships to Samos, where the fleet picked up additional ships from the Samians and other allies, bringing the size of the fleet to one hundred and fifty."
+    },
+    {
+     "node": "battle-of-arginusae",
+     "text": "After leaving Samos, the Athenian fleet sailed to the Arginusae islands, opposite Cape Malea on Lesbos, where they camped for an evening."
+    }
+   ]
+  },
+  {
+   "id": "aegospotami-lysander",
+   "event": "battle-of-aegospotami",
+   "node": null,
+   "after": null,
+   "year": -405,
+   "side": "sparta",
+   "by": "sea",
+   "who": "Lysander",
+   "path": [
+    [
+     23.72,
+     37.78
+    ],
+    [
+     23.715,
+     37.775
+    ],
+    [
+     23.935,
+     37.596
+    ],
+    [
+     24.075,
+     37.585
+    ],
+    [
+     24.245,
+     37.7
+    ],
+    [
+     24.475,
+     37.871
+    ],
+    [
+     24.626,
+     37.977
+    ],
+    [
+     25.045,
+     38.425
+    ],
+    [
+     25.495,
+     38.875
+    ],
+    [
+     25.738,
+     39.145
+    ],
+    [
+     25.889,
+     39.435
+    ],
+    [
+     25.911,
+     39.815
+    ],
+    [
+     26.026,
+     39.958
+    ],
+    [
+     26.311,
+     40.086
+    ],
+    [
+     26.399,
+     40.186
+    ],
+    [
+     26.405,
+     40.195
+    ],
+    [
+     26.405,
+     40.19528
+    ],
+    [
+     26.405,
+     40.195
+    ],
+    [
+     26.415,
+     40.201
+    ],
+    [
+     26.675,
+     40.355
+    ],
+    [
+     26.69917,
+     40.34667
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Attica"
+    },
+    {
+     "i": 16,
+     "name": "Abydos",
+     "place": "abydos"
+    },
+    {
+     "i": 20,
+     "name": "Lampsacus",
+     "place": "lampsacus"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-aegospotami",
+     "text": "Approaching quite near to Athens itself, he attacked Aegina and Salamis, and even landed in Attica."
+    },
+    {
+     "node": "battle-of-aegospotami",
+     "text": "The Athenian fleet set out in pursuit, but Lysander sailed around them, reached the Hellespont, and established a base at Abydos."
+    },
+    {
+     "node": "battle-of-aegospotami",
+     "text": "From there, he seized the strategically important town of Lampsacus, opening the way to the Bosporus."
+    }
+   ]
+  },
+  {
+   "id": "aegospotami-athens",
+   "event": "battle-of-aegospotami",
+   "node": null,
+   "after": null,
+   "year": -405,
+   "side": "athens",
+   "by": "sea",
+   "who": "180 Athenian ships",
+   "path": [
+    [
+     26.83333,
+     37.75
+    ],
+    [
+     26.885,
+     37.785
+    ],
+    [
+     26.835,
+     37.87
+    ],
+    [
+     26.655,
+     37.895
+    ],
+    [
+     26.285,
+     37.911
+    ],
+    [
+     26.025,
+     38.076
+    ],
+    [
+     25.859,
+     38.18
+    ],
+    [
+     25.791,
+     38.305
+    ],
+    [
+     25.755,
+     38.745
+    ],
+    [
+     25.755,
+     38.745
+    ],
+    [
+     25.76,
+     39.195
+    ],
+    [
+     25.79,
+     39.385
+    ],
+    [
+     25.889,
+     39.575
+    ],
+    [
+     25.915,
+     39.825
+    ],
+    [
+     26.045,
+     39.972
+    ],
+    [
+     26.312,
+     40.086
+    ],
+    [
+     26.397,
+     40.185
+    ],
+    [
+     26.425,
+     40.225
+    ],
+    [
+     26.4225,
+     40.23278
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Samos",
+     "place": "samos"
+    },
+    {
+     "i": 18,
+     "name": "Sestos",
+     "place": "sestos"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "battle-of-aegospotami",
+     "text": "He was unable to move north to the Hellespont, however, because of the threat from the Athenian fleet at Samos."
+    },
+    {
+     "node": "battle-of-aegospotami",
+     "text": "The Athenian fleet of 180 ships caught up with Lysander shortly after he had taken Lampsacus, and established a base at Sestos."
+    }
+   ]
+  },
+  {
+   "id": "lysander-piraeus",
+   "event": null,
+   "node": "lysander",
+   "after": null,
+   "year": -404,
+   "side": "sparta",
+   "by": "sea",
+   "who": "Lysander",
+   "path": [
+    [
+     26.83333,
+     37.75
+    ],
+    [
+     26.885,
+     37.785
+    ],
+    [
+     26.835,
+     37.87
+    ],
+    [
+     26.655,
+     37.895
+    ],
+    [
+     26.205,
+     37.895
+    ],
+    [
+     25.765,
+     37.908
+    ],
+    [
+     25.515,
+     38.057
+    ],
+    [
+     25.065,
+     38.065
+    ],
+    [
+     24.735,
+     38.049
+    ],
+    [
+     24.485,
+     37.881
+    ],
+    [
+     24.325,
+     37.783
+    ],
+    [
+     24.105,
+     37.596
+    ],
+    [
+     23.965,
+     37.585
+    ],
+    [
+     23.815,
+     37.686
+    ],
+    [
+     23.66,
+     37.875
+    ],
+    [
+     23.64,
+     37.935
+    ],
+    [
+     23.635,
+     37.945
+    ],
+    [
+     23.64694,
+     37.943
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Samos",
+     "place": "samos"
+    },
+    {
+     "i": 17,
+     "name": "Piraeus",
+     "place": "piraeus"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "lysander",
+     "text": "Lysander received the surrender of the last of Athens's allies, Samos, in the summer of 404 BC, after which he went in person to Athens in response to an appeal by Athenian oligarchs."
+    },
+    {
+     "node": "lysander",
+     "text": "On the anniversary of the Battle of Salamis, Lysander sailed into the Piraeus, ordered the razing of Athens's city walls and the burning of its fleet, and sent for female flautists from the city to play music as the deed was carried out."
+    }
+   ]
+  },
+  {
+   "id": "phyle-thrasybulus",
+   "event": "phyle-campaign",
+   "node": null,
+   "after": null,
+   "year": -403,
+   "side": "athens",
+   "by": "land",
+   "who": "Thrasybulus",
+   "path": [
+    [
+     23.637,
+     38.14
+    ],
+    [
+     23.62,
+     38.03
+    ],
+    [
+     23.64694,
+     37.943
+    ]
+   ],
+   "stops": [
+    {
+     "i": 0,
+     "name": "Phyle",
+     "place": "phyle"
+    },
+    {
+     "i": 2,
+     "name": "Piraeus",
+     "place": "piraeus"
+    }
+   ],
+   "quotes": [
+    {
+     "node": "phyle-campaign",
+     "text": "This allowed a group of Athenian exiles to seize the fort of Phyle in 404/403 BCE."
+    },
+    {
+     "node": "phyle-campaign",
+     "text": "Thrasybulus then marched on Piraeus and defeated the force the Thirty sent against him at the Battle of Munychia."
+    }
+   ]
+  }
+ ]
+}
